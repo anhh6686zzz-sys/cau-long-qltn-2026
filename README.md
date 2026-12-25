@@ -5,15 +5,19 @@ Trang web theo dõi **lịch thi đấu, bảng xếp hạng, sơ đồ Knockout
 - **Thời gian:** Ngày 26/12/2026 và 27/12/2026
 - **Địa điểm:** Nhà thi đấu Trường Đại học Nông Lâm Thái Nguyên
 
-## Cách cập nhật tỉ số
+## Hai chế độ sử dụng
 
-1. **Cập nhật trực tuyến cho mọi người cùng xem:** Mở file `lich-thi-dau-qltn-2026.csv` ngay trên GitHub, nhập `Tỉ số đội 1`, `Tỉ số đội 2`, `Chi tiết set / Ghi chú` rồi bấm **Commit changes**. Cloudflare Pages / GitHub Pages sẽ tự động cập nhật trang web.
-2. **Cập nhật từ file Excel cục bộ (trong nhà thi đấu):** Mở trang web → bấm **Nạp file Excel / CSV** → chọn file Excel/CSV của bạn → bật **Tự động cập nhật (5s)** hoặc bấm **Tải lại** sau mỗi lần lưu.
-3. **Sửa nhanh trên trình duyệt:** Bấm vào bất kỳ trận nào để xem chi tiết VĐV và nhập tỉ số tạm thời, sau đó bấm **Xuất Excel tỉ số** để tải file về.
+1. **Người tham gia / Người xem (chỉ đọc):**
+   - `https://cau-long-qltn-2026.anhh6686zzz.workers.dev/`
+   - Xem lịch đấu, BXH, Knockout, bấm vào từng trận xem VĐV. Tự động làm mới tỉ số mỗi 30 giây.
+2. **Ban Tổ Chức / Admin (có quyền sửa & xuất bản):**
+   - `https://cau-long-qltn-2026.anhh6686zzz.workers.dev/admin.html` (hoặc bấm nút **🔒 BTC** ở góc phải).
+   - Nạp file Excel/CSV cục bộ, sửa nhanh tỉ số từng trận, xuất Excel sao lưu.
+   - Bấm **☁️ Xuất bản lên Web** (dùng **GitHub Fine-grained Token** quyền `Contents: Read and write` chỉ trên repo này — token chỉ lưu trên máy BTC, không lưu trên web) để ghi thẳng tỉ số lên GitHub cho toàn bộ người xem thấy sau ~30–60 giây.
 
-## Triển khai trên Cloudflare Pages
+## Cách tạo Token BTC (chỉ làm 1 lần trên máy BTC)
 
-- Kết nối repository này trong Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-- **Framework preset:** `None`
-- **Build command:** *(để trống)*
-- **Build output directory:** `/`
+1. Vào GitHub → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+2. **Repository access:** chọn **Only select repositories** → `anhh6686zzz-sys/cau-long-qltn-2026`.
+3. **Permissions → Repository permissions → Contents:** chọn **Read and write**.
+4. Bấm **Generate token**, copy và dán vào ô **Token BTC (GitHub)** trên trang `/admin.html` → bấm **Lưu token**.
