@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giải Cầu Lông Sinh Viên Khoa QLTN 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --brand: #0f766e;
+    --brand-dark: #115e59;
+    --brand-soft: #ccfbf1;
+    --nam: #0369a1;
+    --nam-soft: #e0f2fe;
+    --nu: #be123c;
+    --nu-soft: #ffe4e6;
+    --namnu: #6d28d9;
+    --namnu-soft: #ede9fe;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --danger: #b91c1c;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 1px 2px rgba(15, 23, 42, .04);
+    --shadow-lg: 0 20px 50px rgba(15, 23, 42, .18);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 16px 48px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+    color: #fff;
+    padding: 20px 0 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 18px rgba(15, 118, 110, .18);
+  }
+  .header-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 16px;
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+  }
+  .brand-title { display: flex; align-items: center; gap: 14px; }
+  .logo-badge {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: rgba(255,255,255,.16);
+    display: grid; place-items: center; font-size: 24px;
+    border: 1px solid rgba(255,255,255,.22);
+    flex-shrink: 0;
+  }
+  h1 { margin: 0; font-size: clamp(18px, 2.4vw, 24px); letter-spacing: -.01em; font-weight: 800; }
+  .meta-line { font-size: 13px; opacity: .9; margin-top: 3px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .sync-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+  .dot.idle { background: #fbbf24; }
+
+  /* Toolbar / Excel Sync Card */
+  .sync-bar {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 14px; margin-bottom: 16px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, .btn {
+    appearance: none; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font: inherit; font-size: 13px; font-weight: 600;
+    padding: 8px 13px; border-radius: 9px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background .15s, border-color .15s, transform .08s;
+  }
+  button:hover { background: var(--surface-2); border-color: #cbd5e1; }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+  .btn-soft { background: var(--brand-soft); border-color: #99f6e4; color: var(--brand-dark); }
+  .btn-danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+  .btn-danger:hover { background: #fee2e2; }
+  .toggle-label {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px;
+    color: var(--muted); cursor: pointer; user-select: none; padding: 4px 6px;
+  }
+  .toggle-label input { accent-color: var(--brand); width: 15px; height: 15px; }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi-val { font-size: 26px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+    border-bottom: 2px solid var(--border); padding-bottom: 0;
+  }
+  .tab-btn {
+    border: none; background: transparent; border-radius: 10px 10px 0 0;
+    padding: 10px 16px; font-size: 14px; font-weight: 700; color: var(--muted);
+    border-bottom: 3px solid transparent; margin-bottom: -2px;
+  }
+  .tab-btn:hover { background: rgba(15,118,110,.06); color: var(--text); }
+  .tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); background: rgba(15,118,110,.05); }
+
+  /* Filters */
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 10px 12px; box-shadow: var(--shadow);
+  }
+  .filters input, .filters select {
+    font: inherit; font-size: 13px; padding: 7px 10px; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--surface); color: var(--text);
+  }
+  .filters input[type="search"] { flex: 1 1 210px; min-width: 180px; }
+
+  /* Session Blocks & Match Rows */
+  .session-block {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    margin-bottom: 18px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .session-head {
+    background: var(--surface-2); border-bottom: 1px solid var(--border);
+    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .session-title { font-size: 15px; font-weight: 800; color: var(--text); }
+  .session-count { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .match-list { display: grid; }
+  .match-row {
+    display: grid;
+    grid-template-columns: 78px 110px 70px 1fr 124px 1fr 78px;
+    align-items: center; gap: 10px;
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    cursor: pointer; transition: background .12s;
+  }
+  .match-row:last-child { border-bottom: none; }
+  .match-row:hover { background: #f0fdfa; }
+  .match-row.played { background: #fcfffe; }
+  .match-row.ko { background: #fffbeb; }
+  .match-row.ko:hover { background: #fef3c7; }
+  .court-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #f1f5f9; color: #334155; font-weight: 700; font-size: 12px;
+    padding: 4px 8px; border-radius: 7px; white-space: nowrap;
+  }
+  .cat-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .cat-nam { background: var(--nam-soft); color: var(--nam); }
+  .cat-nu { background: var(--nu-soft); color: var(--nu); }
+  .cat-namnu { background: var(--namnu-soft); color: var(--namnu); }
+  .code-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; font-weight: 800; color: #334155;
+    background: #e2e8f0; padding: 3px 8px; border-radius: 6px; text-align: center;
+  }
+  .code-badge.ko { background: var(--amber-soft); color: var(--amber); }
+  .team-cell { min-width: 0; }
+  .team-cell.left { text-align: right; }
+  .team-name { font-size: 14px; font-weight: 700; color: var(--text); word-break: break-word; }
+  .team-meta { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .team-cell.winner .team-name { color: var(--green); }
+  .score-box {
+    text-align: center; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 9px; padding: 5px 8px; font-variant-numeric: tabular-nums;
+  }
+  .score-box.done { background: var(--green-soft); border-color: #86efac; }
+  .score-main { font-size: 16px; font-weight: 800; letter-spacing: .04em; color: var(--text); }
+  .score-box.done .score-main { color: var(--green); }
+  .score-sub { font-size: 11px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-action { font-size: 12px; font-weight: 600; color: var(--brand); text-align: right; }
+
+  .award-row {
+    padding: 13px 16px; background: linear-gradient(90deg, #fef3c7, #fffbeb);
+    display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--amber);
+    font-size: 14px;
+  }
+
+  /* Standings */
+  .standings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow);
+  }
+  .card-head {
+    padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .card-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: #fff; font-weight: 700; }
+  td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr.clickable:hover { background: #f0fdfa; cursor: pointer; }
+  tr.qualify td:first-child { box-shadow: inset 4px 0 0 var(--brand); }
+  .rank-chip {
+    display: inline-grid; place-items: center; width: 22px; height: 22px;
+    border-radius: 50%; font-weight: 800; font-size: 12px; background: #f1f5f9; color: #334155;
+  }
+  .rank-chip.top { background: var(--brand); color: #fff; }
+  .standings-note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+  /* Bracket */
+  .bracket-wrap {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; align-items: center;
+    padding: 18px;
+  }
+  .bracket-col { display: flex; flex-direction: column; gap: 18px; }
+  .bracket-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: -8px; }
+  .b-card {
+    border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+    padding: 12px 14px; cursor: pointer; box-shadow: var(--shadow);
+    transition: border-color .15s, transform .1s;
+  }
+  .b-card:hover { border-color: var(--brand); transform: translateY(-1px); }
+  .b-card.final { border-color: #f59e0b; background: #fffbeb; }
+  .b-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+  .b-team {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 6px 8px; border-radius: 7px; font-size: 13px; font-weight: 700;
+  }
+  .b-team + .b-team { margin-top: 4px; }
+  .b-team.win { background: var(--green-soft); color: var(--green); }
+  .b-score { font-family: ui-monospace, monospace; font-size: 14px; }
+  .champion-box {
+    text-align: center; padding: 22px 16px; border-radius: 14px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 1px solid #f59e0b; color: #78350f;
+  }
+  .champion-box .trophy { font-size: 38px; line-height: 1; }
+  .champion-box h3 { margin: 8px 0 4px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+  .champion-box .champ-name { font-size: 18px; font-weight: 900; }
+
+  /* Teams grid */
+  .teams-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .team-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 13px 14px; box-shadow: var(--shadow); cursor: pointer; transition: border-color .15s;
+  }
+  .team-card:hover { border-color: var(--brand); }
+  .athlete-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .athlete-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  }
+  .avatar {
+    width: 20px; height: 20px; border-radius: 50%; background: var(--brand-soft);
+    color: var(--brand-dark); display: grid; place-items: center; font-size: 10px; font-weight: 800;
+  }
+
+  /* Modal */
+  dialog {
+    border: none; border-radius: 16px; padding: 0; width: min(680px, calc(100vw - 24px));
+    box-shadow: var(--shadow-lg); color: var(--text);
+  }
+  dialog::backdrop { background: rgba(15, 23, 42, .52); backdrop-filter: blur(2px); }
+  .modal-head {
+    padding: 16px 20px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--surface-2);
+  }
+  .modal-body { padding: 18px 20px; max-height: 76vh; overflow-y: auto; }
+  .modal-close { border: none; background: transparent; font-size: 22px; padding: 2px 8px; color: var(--muted); }
+  .vs-grid {
+    display: grid; grid-template-columns: 1fr 110px 1fr; gap: 12px; align-items: stretch;
+    margin-bottom: 16px;
+  }
+  .vs-team {
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--surface);
+  }
+  .vs-team.win { border-color: #86efac; background: #f0fdf4; }
+  .vs-team-code { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .vs-team-title { font-size: 16px; font-weight: 800; margin: 4px 0 2px; }
+  .vs-team-class { font-size: 12px; color: var(--brand-dark); font-weight: 700; }
+  .vs-center {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .vs-score { font-size: 24px; font-weight: 900; color: var(--text); }
+  .vs-score.done { color: var(--green); }
+  .score-editor {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  }
+  .score-editor h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .form-field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+  .form-field input {
+    width: 100%; font: inherit; font-size: 14px; padding: 8px 10px;
+    border: 1px solid #cbd5e1; border-radius: 8px; background: #fff;
+  }
+  .modal-foot {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
+    margin-top: 12px;
+  }
+
+  /* Toast & Drop overlay */
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg);
+    opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 999;
+  }
+  .toast.show { opacity: 1; }
+  .drop-overlay {
+    position: fixed; inset: 0; background: rgba(15,118,110,.88); color: #fff;
+    display: none; place-items: center; font-size: 24px; font-weight: 800; z-index: 1000;
+    border: 6px dashed rgba(255,255,255,.7);
+  }
+  .drop-overlay.show { display: grid; }
+  .empty { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 14px; }
+  .hidden { display: none !important; }
+  .mini-list { display: grid; gap: 6px; margin-top: 8px; }
+  .mini-match {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; font-size: 13px;
+    cursor: pointer; background: var(--surface);
+  }
+  .mini-match:hover { background: #f0fdfa; }
+
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .standings-grid { grid-template-columns: 1fr; }
+    .bracket-wrap { grid-template-columns: 1fr; }
+    .match-row {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "meta action"
+        "t1 score"
+        "t2 score";
+      gap: 6px 12px;
+    }
+    .match-row .m-court { grid-area: meta; }
+    .match-row .m-cat, .match-row .m-code { display: none; }
+    .match-row .m-mobile-meta { display: flex !important; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .match-row .team-cell.left { grid-area: t1; text-align: left; }
+    .match-row .team-cell.right { grid-area: t2; text-align: left; }
+    .match-row .score-box { grid-area: score; min-width: 78px; }
+    .match-row .row-action { grid-area: action; }
+    .vs-grid { grid-template-columns: 1fr; }
+  }
+  .m-mobile-meta { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-title">
+      <div class="logo-badge">🏸</div>
+      <div>
+        <h1 id="t-title">GIẢI CẦU LÔNG SINH VIÊN KHOA QLTN NĂM 2026</h1>
+        <div class="meta-line">
+          <span id="t-time">📅 Ngày 26/12/2026 và 27/12/2026</span>
+          <span id="t-venue">📍 Nhà thi đấu Trường ĐH Nông Lâm Thái Nguyên</span>
+        </div>
+      </div>
+    </div>
+    <div class="sync-pill" id="sync-status">
+      <span class="dot idle" id="sync-dot"></span>
+      <span id="sync-text">Dữ liệu mặc định</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Excel Sync Toolbar -->
+  <div class="sync-bar">
+    <div class="btn-group">
+      <button class="btn-primary" id="btn-open">📂 Nạp file Excel / CSV</button>
+      <input type="file" id="file-input" accept=".xlsx,.xls,.csv" class="hidden">
+      <button id="btn-reload" disabled title="Đọc lại file Excel vừa lưu">🔄 Tải lại</button>
+      <label class="toggle-label" title="Tự động kiểm tra và cập nhật khi bạn lưu file Excel/CSV (hỗ trợ Chrome/Edge)">
+        <input type="checkbox" id="chk-auto"> Tự động cập nhật (5s)
+      </label>
+    </div>
+    <div class="btn-group">
+      <button class="btn-soft" id="btn-export">⬇️ Xuất Excel tỉ số</button>
+      <button id="btn-template">📋 Tải file mẫu</button>
+      <button id="btn-reset" class="btn-danger" title="Xóa tỉ số đã sửa tay trên trình duyệt">↺ Đặt lại</button>
+    </div>
+  </div>
+
+  <!-- KPI Summary -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Tổng số trận</div>
+      <div class="kpi-val" id="kpi-total">0</div>
+      <div class="kpi-sub">Vòng bảng + Knockout</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Đã có tỉ số</div>
+      <div class="kpi-val" style="color:var(--green)" id="kpi-done">0</div>
+      <div class="kpi-sub" id="kpi-pct">0% hoàn thành</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Chưa đấu</div>
+      <div class="kpi-val" style="color:var(--amber)" id="kpi-pending">0</div>
+      <div class="kpi-sub">Bấm vào trận để nhập/xem</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Tổng số đội</div>
+      <div class="kpi-val" style="color:var(--brand)" id="kpi-teams">0</div>
+      <div class="kpi-sub">3 nội dung thi đấu</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="schedule">📅 Lịch đấu &amp; Tỉ số</button>
+    <button class="tab-btn" data-tab="standings">📊 Bảng đấu &amp; BXH</button>
+    <button class="tab-btn" data-tab="bracket">🏆 Sơ đồ Knockout</button>
+    <button class="tab-btn" data-tab="teams">👥 Danh sách VĐV</button>
+  </nav>
+
+  <!-- TAB 1: SCHEDULE -->
+  <section id="tab-schedule">
+    <div class="filters">
+      <input type="search" id="f-search" placeholder="🔍 Tìm VĐV, lớp (VD: DD58, Lộc, A1-A5)...">
+      <select id="f-session"><option value="">Tất cả buổi</option></select>
+      <select id="f-cat">
+        <option value="">Tất cả nội dung</option>
+        <option value="Đôi nam">Đôi nam</option>
+        <option value="Đôi nữ">Đôi nữ</option>
+        <option value="Đôi nam nữ">Đôi nam nữ</option>
+      </select>
+      <select id="f-court">
+        <option value="">Tất cả sân</option>
+        <option value="1">Sân 1</option>
+        <option value="2">Sân 2</option>
+        <option value="3">Sân 3</option>
+        <option value="4">Sân 4</option>
+      </select>
+      <select id="f-status">
+        <option value="">Tất cả trạng thái</option>
+        <option value="done">Đã có tỉ số</option>
+        <option value="pending">Chưa đấu</option>
+      </select>
+    </div>
+    <div id="schedule-container"></div>
+  </section>
+
+  <!-- TAB 2: STANDINGS -->
+  <section id="tab-standings" class="hidden">
+    <div class="standings-grid" id="standings-container"></div>
+    <p class="standings-note">
+      * Cách xếp hạng: <strong>Số trận thắng</strong> → <strong>Hiệu số tỉ số</strong> (điểm thắng − điểm thua) → <strong>Tổng điểm ghi được</strong>.
+      Hai đội đứng đầu mỗi bảng <strong>Đôi nam (A, B)</strong> giành quyền vào Bán kết (BK1: Nhất A – Nhì B, BK2: Nhất B – Nhì A).
+    </p>
+  </section>
+
+  <!-- TAB 3: BRACKET -->
+  <section id="tab-bracket" class="hidden">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🏆 Sơ đồ vòng Knockout — Đôi nam</div>
+        <span class="session-count" id="bracket-note">Tự động cập nhật tên đội từ bảng xếp hạng</span>
+      </div>
+      <div class="bracket-wrap" id="bracket-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TEAMS -->
+  <section id="tab-teams" class="hidden">
+    <div class="filters">
+      <input type="search" id="t-search" placeholder="🔍 Tìm tên VĐV hoặc lớp...">
+      <select id="t-cat">
+        <option value="">Tất cả nội dung</option>
+        <option value="Đôi nam">Đôi nam</option>
+        <option value="Đôi nữ">Đôi nữ</option>
+        <option value="Đôi nam nữ">Đôi nam nữ</option>
+      </select>
+    </div>
+    <div class="teams-grid" id="teams-container"></div>
+  </section>
+</div>
+
+<!-- Match Detail Modal -->
+<dialog id="match-modal">
+  <div class="modal-head">
+    <div id="m-badges" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>
+    <button class="modal-close" id="m-close" aria-label="Đóng">×</button>
+  </div>
+  <div class="modal-body" id="m-body"></div>
+</dialog>
+
+<!-- Team Detail Modal -->
+<dialog id="team-modal">
+  <div class="modal-head">
+    <div id="tm-title" style="font-weight:800;font-size:16px"></div>
+    <button class="modal-close" id="tm-close" aria-label="Đóng">×</button>
+  </div>
+  <div class="modal-body" id="tm-body"></div>
+</dialog>
+
+<div class="drop-overlay" id="drop-overlay">📥 Thả file Excel (.xlsx) hoặc CSV vào đây để cập nhật</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_CSV = `GIẢI CẦU LÔNG SINH VIÊN KHOA QLTN NĂM 2026,,,,
+LỊCH THI ĐẤU CẦU LÔNG,,,,
+I. Thời gian: Ngày 26/12/2026 và 27/12/2026,,,,
+II. Địa điểm: Nhà thi đấu trường Đại học Nông Lâm Thái Nguyên,,,,
+,,,,
+Sáng (...h...)                   26/12/2026, Nội dung,Mã trận,Tên VĐV,Sân
+, - Đôi nam,A1-A5,"Lộc, Luyện (DD56N02) - Tính, Nghĩa (MT56)",1.0
+, - Đôi nam ,A2-A4,"Hoàng, Đạt (MT55) - Long, Khó (DD58)",2.0
+, - Đôi nữ,A1-A5,"Thảo, Linh (MT55) - Ánh, Thủy (DD58)",3.0
+, - Đôi nữ,A2-A4,"Bình, Lan (DD57-58) - Linh, Chi (MT56)",4.0
+, - Đôi nam,B1-B5,"Hưng, Thành (DD58) - Hưng, Thắng (DD56N02)",1.0
+, - Đôi nam ,B2-B4,"Tùng, Huân (DD56N01) - Nhật, Thắng (DD58)",2.0
+, - Đôi nam nữ,A1-A5,"Hoàng, Thảo (MT55) - Ngân, Quyến (MT56)",3.0
+, - Đôi nam nữ,A2-A4,"Minh, Q.Anh (MT58) - Linh, Tính (MT56)",4.0
+, - Đôi nam,A1-A3,"Lộc, Luyện (DD56N02) - Minh, Đạt (MT58)",1.0
+, - Đôi nam ,A4-A5,"Long, Khó (DD58) - Tính, Nghĩa (MT56)",2.0
+, - Đôi nữ,A1-A3,"Thảo, Linh (MT55) - Yến, Thảo (MT58)",3.0
+, - Đôi nữ,A4-A5,"Linh, Chi (MT56) - Ánh, Thủy (DD58)",4.0
+, - Đôi nam,B1-B3,"Hưng, Thành (DD58) - Mạnh, Thành (MT58)",1.0
+, - Đôi nam ,B4-B5,"Nhật, Thắng (DD58) - Hưng, Thắng (DD56N02)",2.0
+, - Đôi nam nữ,A1-A3,"Hoàng, Thảo (MT55) - Bình, Tùng (DD57)",3.0
+, - Đôi nam nữ,A4-A5,"Linh, Tính (MT56) - Ngân, Quyến (MT56)",4.0
+Chiều (...h...)                            26/12/2026, - Đôi nữ,A2-A3,"Bình, Lan (DD57-58) - Yến, Thảo (MT58)",1.0
+, - Đôi nữ,A1-A4,"Thảo, Linh (MT55) - Linh, Chi (MT56)",2.0
+, - Đôi nam ,A2-A3,"Hoàng, Đạt (MT55) - Minh, Đạt (MT58)",3.0
+, - Đôi nam,A1-A4,"Lộc, Luyện (DD56N02) - Long, Khó (DD58)",4.0
+, - Đôi nam nữ,A2-A3,"Minh, Q.Anh (MT58) - Bình, Tùng (DD57)",1.0
+, - Đôi nam nữ,A1-A4,"Hoàng, Thảo (MT55) - Linh, Tính (MT56)",2.0
+, - Đôi nam ,B2-B3,"Tùng, Huân (DD56N01) - Mạnh, Thành (MT58)",3.0
+, - Đôi nam,B1-B4,"Hưng, Thành (DD58) - Nhật, Thắng (DD58)",4.0
+, - Đôi nam ,A1-A2,"Lộc, Luyện (DD56N02) - Hoàng, Đạt (MT55)",1.0
+, - Đôi nam,A3-A5,"Minh, Đạt (MT58) - Tính, Nghĩa (MT56)",2.0
+, - Đôi nữ,A1-A2,"Thảo, Linh (MT55) - Bình, Lan (DD57-58)",3.0
+, - Đôi nữ,A3-A4,"Yến, Thảo (MT58) - Linh, Chi (MT56)",4.0
+Sáng (...h...)                     27/12/2026, - Đôi nam,B1-B2,"Hưng, Thành (DD58) - Tùng, Huân (DD56N01)",1.0
+, - Đôi nam ,B3-B5,"Mạnh, Thành (MT58) - Hưng, Thắng (DD56N02)",2.0
+, - Đôi nam nữ,A1-A2,"Hoàng, Thảo (MT55) - Minh, Q.Anh (MT58)",3.0
+, - Đôi nam nữ,A3-A5,"Bình, Tùng (DD57) - Ngân, Quyến (MT56)",4.0
+, - Đôi nam,A2-A5,"Hoàng, Đạt (MT55) - Tính, Nghĩa (MT56)",1.0
+, - Đôi nam ,A3-A4,"Minh, Đạt (MT58) - Long, Khó (DD58)",2.0
+, - Đôi nam ,B2-B5,"Tùng, Huân (DD56N01) - Hưng, Thắng (DD56N02)",3.0
+, - Đôi nữ,A2-A5,"Bình, Lan (DD57-58) - Ánh, Thủy (DD58)",4.0
+, - Đôi nữ,A3-A5,"Yến, Thảo (MT58) - Ánh, Thủy (DD58)",1.0
+, - Đôi nam ,B3-B4,"Mạnh, Thành (MT58) - Nhật, Thắng (DD58)",2.0
+, - Đôi nam nữ,A2-A5,"Minh, Q.Anh (MT58) - Ngân, Quyến (MT56)",3.0
+, - Đôi nam nữ,A3-A4,"Bình, Tùng (DD57) - Linh, Tính (MT56)",4.0
+, - Đôi nam,BK1,Nhất A - Nhì B,1.0
+, - Đôi nam ,BK2,Nhất B - Nhì A,2.0
+, - Đôi nam ,CK,Thắng BK1 - Thắng BK2,1.0
+,Trao thưởng,,,
+,,BAN TỔ CHỨC ,,`;
+
+const STORAGE_KEY = 'qltn_badminton_2026_overrides_v1';
+const state = {
+  meta: { title: 'GIẢI CẦU LÔNG SINH VIÊN KHOA QLTN NĂM 2026', time: 'Ngày 26/12/2026 và 27/12/2026', venue: 'Nhà thi đấu trường Đại học Nông Lâm Thái Nguyên' },
+  matches: [],
+  hasAward: true,
+  overrides: {}, // { [matchKey]: { s1, s2, detail } }
+  fileHandle: null,
+  fileName: '',
+  lastModified: 0,
+  autoTimer: null,
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cleanSpace = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+const catClass = (c) => c === 'Đôi nữ' ? 'cat-nu' : c === 'Đôi nam nữ' ? 'cat-namnu' : 'cat-nam';
+
+function loadOverrides() {
+  try { state.overrides = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
+  catch { state.overrides = {}; }
+}
+function saveOverrides() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.overrides));
+}
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+/* RFC-4180 CSV parser (handles quoted commas & BOM) */
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (q) {
+      if (ch === '"' && next === '"') { cell += '"'; i++; }
+      else if (ch === '"') q = false;
+      else cell += ch;
+    } else {
+      if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cell); cell = ''; }
+      else if (ch === '\r' || ch === '\n') {
+        if (ch === '\r' && next === '\n') i++;
+        row.push(cell); rows.push(row); row = []; cell = '';
+      } else cell += ch;
+    }
+  }
+  if (cell.length || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function parseTeamString(raw) {
+  const s = cleanSpace(raw);
+  const m = s.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  const name = m ? cleanSpace(m[1]) : s;
+  const cls = m ? cleanSpace(m[2]) : '';
+  const players = m ? name.split(/\s*,\s*/).map(cleanSpace).filter(Boolean) : [];
+  return { raw: s, name, cls, players };
+}
+
+function parseMatchPlayers(raw) {
+  const parts = String(raw || '').split(/\s+-\s+/);
+  if (parts.length >= 2) return [parseTeamString(parts[0]), parseTeamString(parts.slice(1).join(' - '))];
+  return [parseTeamString(raw), parseTeamString('')];
+}
+
+function parseNum(v) {
+  if (v === '' || v == null) return null;
+  const n = Number(String(v).trim().replace(',', '.'));
+  return Number.isFinite(n) ? n : null;
+}
+
+function parseScoreString(str) {
+  const s = cleanSpace(str);
+  const m = s.match(/^(\d+)\s*[-:]\s*(\d+)$/);
+  return m ? [Number(m[1]), Number(m[2])] : [null, null];
+}
+
+function parseRowsToTournament(rows) {
+  const meta = { ...state.meta };
+  const matches = [];
+  let hasAward = false;
+  let headerIdx = -1;
+  let colMap = { session: 0, cat: 1, code: 2, players: 3, court: 4, s1: -1, s2: -1, detail: -1 };
+
+  for (let i = 0; i < Math.min(rows.length, 12); i++) {
+    const line = rows[i].map(c => cleanSpace(c));
+    const joined = line.join(' ');
+    if (i === 0 && line[0] && !/nội dung/i.test(joined)) meta.title = line[0];
+    if (/thời gian\s*:/i.test(joined)) meta.time = joined.replace(/^I\.\s*Thời gian:\s*/i, '').trim();
+    if (/địa điểm\s*:/i.test(joined)) meta.venue = joined.replace(/^II\.\s*Địa điểm:\s*/i, '').trim();
+    if (line.some(c => /nội dung/i.test(c)) && line.some(c => /mã trận|tên vđv/i.test(c))) {
+      headerIdx = i;
+      line.forEach((h, idx) => {
+        const hl = h.toLowerCase();
+        if (/tỉ số.*1|điểm.*1|score.*1|điểm đội 1|tỉ số đội 1/.test(hl)) colMap.s1 = idx;
+        else if (/tỉ số.*2|điểm.*2|score.*2|điểm đội 2|tỉ số đội 2/.test(hl)) colMap.s2 = idx;
+        else if (/chi tiết|ghi chú|\bset\b/.test(hl)) colMap.detail = idx;
+        else if (/nội dung/.test(hl)) colMap.cat = idx;
+        else if (/mã trận/.test(hl)) colMap.code = idx;
+        else if (/tên vđv|vđv|cặp đấu|đội thi đấu/.test(hl)) colMap.players = idx;
+        else if (/^sân$/.test(hl)) colMap.court = idx;
+      });
+      // Fallback: if extra columns exist after court without clear header names
+      if (colMap.s1 === -1 && line.length > 5 && /tỉ số|score/i.test(line[5])) {
+        if (line.length > 6 && !/chi tiết|ghi chú|set/i.test(line[6])) { colMap.s1 = 5; colMap.s2 = 6; }
+        else colMap.detail = 5;
+      }
+      break;
+    }
+  }
+
+  let currentSession = '';
+  const start = headerIdx >= 0 ? headerIdx : 0;
+  for (let i = start; i < rows.length; i++) {
+    const r = rows[i].map(c => c == null ? '' : String(c));
+    const c0 = cleanSpace(r[colMap.session]);
+    const cCat = cleanSpace(r[colMap.cat]);
+    const cCode = cleanSpace(r[colMap.code]);
+    const cPlayers = cleanSpace(r[colMap.players]);
+    const cCourtRaw = cleanSpace(r[colMap.court]);
+
+    if (i === headerIdx) {
+      if (c0 && !/buổi|giờ|thời gian/i.test(c0)) currentSession = c0;
+      continue;
+    }
+    if (c0) currentSession = c0;
+    if (/trao thưởng/i.test(cCat + ' ' + cCode + ' ' + cPlayers)) { hasAward = true; continue; }
+    if (!cCode || /ban tổ chức/i.test(cCode) || !cPlayers) continue;
+
+    const cat = cleanSpace(cCat.replace(/^[-–•]\s*/, ''));
+    const courtNum = parseNum(cCourtRaw);
+    const court = courtNum !== null ? String(Math.round(courtNum)) : cCourtRaw;
+    const isKO = /^(BK|CK|TK)/i.test(cCode);
+    const [t1, t2] = parseMatchPlayers(cPlayers);
+    const [code1, code2] = cCode.includes('-') ? cCode.split('-').map(cleanSpace) : ['', ''];
+    const group = isKO ? 'KO' : (code1 ? code1[0].toUpperCase() : 'A');
+
+    let s1 = colMap.s1 >= 0 ? parseNum(r[colMap.s1]) : null;
+    let s2 = colMap.s2 >= 0 ? parseNum(r[colMap.s2]) : null;
+    const detail = colMap.detail >= 0 ? cleanSpace(r[colMap.detail]) : '';
+    if (s1 === null && s2 === null && detail) {
+      const parsed = parseScoreString(detail);
+      s1 = parsed[0]; s2 = parsed[1];
+    }
+
+    matches.push({
+      id: matches.length + 1,
+      key: `${cat}|${cCode}`,
+      session: currentSession || 'Lịch thi đấu',
+      cat, code: cCode, code1, code2, group, isKO,
+      rawPlayers: cPlayers, t1, t2, court,
+      fileS1: s1, fileS2: s2, fileDetail: detail
+    });
+  }
+  return { meta, matches, hasAward };
+}
+
+function getEffectiveScore(m) {
+  const ov = state.overrides[m.key];
+  if (ov) return { s1: ov.s1, s2: ov.s2, detail: ov.detail || '', manual: true };
+  return { s1: m.fileS1, s2: m.fileS2, detail: m.fileDetail || '', manual: false };
+}
+
+function isPlayed(m) {
+  const sc = getEffectiveScore(m);
+  return sc.s1 !== null && sc.s2 !== null;
+}
+
+function getWinnerSide(m) {
+  const sc = getEffectiveScore(m);
+  if (sc.s1 === null || sc.s2 === null || sc.s1 === sc.s2) return 0;
+  return sc.s1 > sc.s2 ? 1 : 2;
+}
+
+function computeStandings() {
+  const groups = {};
+  for (const m of state.matches) {
+    if (m.isKO) continue;
+    const gKey = `${m.cat}|${m.group}`;
+    if (!groups[gKey]) groups[gKey] = { cat: m.cat, group: m.group, teams: {}, played: 0, total: 0 };
+    const g = groups[gKey];
+    g.total++;
+    const addTeam = (code, team) => {
+      if (!code) return;
+      if (!g.teams[code]) g.teams[code] = { code, name: team.name, cls: team.cls, raw: team.raw, players: team.players, mp: 0, w: 0, l: 0, pf: 0, pa: 0, totalMatches: 0 };
+      g.teams[code].totalMatches++;
+    };
+    addTeam(m.code1, m.t1);
+    addTeam(m.code2, m.t2);
+
+    const sc = getEffectiveScore(m);
+    if (sc.s1 !== null && sc.s2 !== null) {
+      g.played++;
+      const a = g.teams[m.code1], b = g.teams[m.code2];
+      if (a && b) {
+        a.mp++; b.mp++;
+        a.pf += sc.s1; a.pa += sc.s2;
+        b.pf += sc.s2; b.pa += sc.s1;
+        if (sc.s1 > sc.s2) { a.w++; b.l++; }
+        else if (sc.s2 > sc.s1) { b.w++; a.l++; }
+      }
+    }
+  }
+  const result = {};
+  for (const [k, g] of Object.entries(groups)) {
+    const list = Object.values(g.teams).sort((a, b) =>
+      (b.w - a.w) || ((b.pf - b.pa) - (a.pf - a.pa)) || (b.pf - a.pf) || a.code.localeCompare(b.code)
+    );
+    result[k] = { ...g, list };
+  }
+  return result;
+}
+
+function resolveKnockoutNames(m, standings) {
+  if (!m.isKO) return [m.t1, m.t2];
+  const gA = standings['Đôi nam|A'];
+  const gB = standings['Đôi nam|B'];
+  const pick = (g, idx, fallback) => {
+    if (!g || g.played === 0 || !g.list[idx]) return { name: fallback, cls: '', players: [], raw: fallback, resolved: false };
+    const t = g.list[idx];
+    return { name: t.name, cls: t.cls, players: t.players, raw: `${t.name} (${t.cls})`, resolved: true, provisional: g.played < g.total };
+  };
+  if (m.code === 'BK1') return [pick(gA, 0, 'Nhất A'), pick(gB, 1, 'Nhì B')];
+  if (m.code === 'BK2') return [pick(gB, 0, 'Nhất B'), pick(gA, 1, 'Nhì A')];
+  if (m.code === 'CK') {
+    const bk1 = state.matches.find(x => x.code === 'BK1');
+    const bk2 = state.matches.find(x => x.code === 'BK2');
+    const winTeam = (bm, fallback) => {
+      if (!bm) return { name: fallback, cls: '', players: [], raw: fallback };
+      const w = getWinnerSide(bm);
+      if (!w) return { name: fallback, cls: '', players: [], raw: fallback };
+      const [bt1, bt2] = resolveKnockoutNames(bm, standings);
+      return w === 1 ? bt1 : bt2;
+    };
+    return [winTeam(bk1, 'Thắng BK1'), winTeam(bk2, 'Thắng BK2')];
+  }
+  return [m.t1, m.t2];
+}
+
+/* RENDER */
+function renderAll() {
+  $('t-title').textContent = state.meta.title;
+  $('t-time').textContent = '📅 ' + state.meta.time;
+  $('t-venue').textContent = '📍 ' + state.meta.venue;
+
+  const standings = computeStandings();
+  const total = state.matches.length;
+  const done = state.matches.filter(isPlayed).length;
+  const teamSet = new Set();
+  state.matches.filter(m => !m.isKO).forEach(m => {
+    teamSet.add(`${m.cat}|${m.code1}`);
+    teamSet.add(`${m.cat}|${m.code2}`);
+  });
+
+  $('kpi-total').textContent = total;
+  $('kpi-done').textContent = done;
+  $('kpi-pct').textContent = total ? `${Math.round(done / total * 100)}% hoàn thành` : '0%';
+  $('kpi-pending').textContent = total - done;
+  $('kpi-teams').textContent = teamSet.size;
+
+  populateSessionFilter();
+  renderSchedule(standings);
+  renderStandings(standings);
+  renderBracket(standings);
+  renderTeams(standings);
+}
+
+function populateSessionFilter() {
+  const sel = $('f-session');
+  const prev = sel.value;
+  const sessions = [...new Set(state.matches.map(m => m.session))];
+  sel.innerHTML = '<option value="">Tất cả buổi</option>' + sessions.map(s => `<option value="${esc(s)}">${esc(s.replace(/\s*\(\.\.\.h\.\.\.\)\s*/g, ' ').trim())}</option>`).join('');
+  if (sessions.includes(prev)) sel.value = prev;
+}
+
+function renderSchedule(standings) {
+  const q = cleanSpace($('f-search').value).toLowerCase();
+  const fSes = $('f-session').value;
+  const fCat = $('f-cat').value;
+  const fCourt = $('f-court').value;
+  const fStatus = $('f-status').value;
+
+  const filtered = state.matches.filter(m => {
+    if (fSes && m.session !== fSes) return false;
+    if (fCat && m.cat !== fCat) return false;
+    if (fCourt && m.court !== fCourt) return false;
+    const done = isPlayed(m);
+    if (fStatus === 'done' && !done) return false;
+    if (fStatus === 'pending' && done) return false;
+    if (q) {
+      const [rt1, rt2] = resolveKnockoutNames(m, standings);
+      const hay = `${m.code} ${m.cat} ${m.rawPlayers} ${rt1.raw} ${rt2.raw} sân ${m.court}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    $('schedule-container').innerHTML = '<div class="session-block empty">Không tìm thấy trận đấu phù hợp bộ lọc.</div>';
+    return;
+  }
+
+  const bySession = new Map();
+  for (const m of filtered) {
+    if (!bySession.has(m.session)) bySession.set(m.session, []);
+    bySession.get(m.session).push(m);
+  }
+
+  const lastSession = state.matches[state.matches.length - 1]?.session;
+  let html = '';
+  for (const [ses, list] of bySession) {
+    const niceSes = cleanSpace(ses.replace(/\(\.\.\.h\.\.\.\)/g, ''));
+    html += `<div class="session-block">
+      <div class="session-head">
+        <div class="session-title">🕒 ${esc(niceSes)}</div>
+        <div class="session-count">${list.filter(isPlayed).length}/${list.length} trận đã có tỉ số</div>
+      </div>
+      <div class="match-list">`;
+    for (const m of list) {
+      const sc = getEffectiveScore(m);
+      const done = sc.s1 !== null && sc.s2 !== null;
+      const win = getWinnerSide(m);
+      const [t1, t2] = resolveKnockoutNames(m, standings);
+      html += `<div class="match-row ${done ? 'played' : ''} ${m.isKO ? 'ko' : ''}" data-mid="${m.id}">
+        <div class="m-court">
+          <span class="court-badge">Sân ${esc(m.court || '?')}</span>
+          <div class="m-mobile-meta" style="margin-top:4px">
+            <span class="cat-badge ${catClass(m.cat)}">${esc(m.cat)}</span>
+            <span class="code-badge ${m.isKO ? 'ko' : ''}">${esc(m.code)}</span>
+          </div>
+        </div>
+        <div class="m-cat"><span class="cat-badge ${catClass(m.cat)}">${esc(m.cat)}</span></div>
+        <div class="m-code"><span class="code-badge ${m.isKO ? 'ko' : ''}">${esc(m.code)}</span></div>
+        <div class="team-cell left ${win === 1 ? 'winner' : ''}">
+          <div class="team-name">${esc(t1.name)}</div>
+          <div class="team-meta">${t1.cls ? esc(t1.cls) : (m.isKO && t1.provisional ? 'Tạm thời' : (m.code1 ? 'Đội ' + esc(m.code1) : ''))}</div>
+        </div>
+        <div class="score-box ${done ? 'done' : ''}">
+          <div class="score-main">${done ? `${sc.s1} - ${sc.s2}` : 'vs'}</div>
+          <div class="score-sub">${sc.detail ? esc(sc.detail) : (done ? (sc.manual ? 'Đã sửa tay' : 'Hoàn thành') : 'Chưa đấu')}</div>
+        </div>
+        <div class="team-cell right ${win === 2 ? 'winner' : ''}">
+          <div class="team-name">${esc(t2.name)}</div>
+          <div class="team-meta">${t2.cls ? esc(t2.cls) : (m.isKO && t2.provisional ? 'Tạm thời' : (m.code2 ? 'Đội ' + esc(m.code2) : ''))}</div>
+        </div>
+        <div class="row-action">Chi tiết →</div>
+      </div>`;
+    }
+    if (state.hasAward && ses === lastSession && !fCat && !fCourt && !fStatus && !q) {
+      html += `<div class="award-row">🏅 Trao thưởng — BAN TỔ CHỨC</div>`;
+    }
+    html += `</div></div>`;
+  }
+  $('schedule-container').innerHTML = html;
+}
+
+function renderStandings(standings) {
+  const order = ['Đôi nam|A', 'Đôi nam|B', 'Đôi nữ|A', 'Đôi nam nữ|A'];
+  const keys = [...new Set([...order.filter(k => standings[k]), ...Object.keys(standings)])];
+  $('standings-container').innerHTML = keys.map(k => {
+    const g = standings[k];
+    const isNam = g.cat === 'Đôi nam';
+    return `<div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="cat-badge ${catClass(g.cat)}">${esc(g.cat)}</span> Bảng ${esc(g.group)}</div>
+        <span class="session-count">${g.played}/${g.total} trận</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th class="num">#</th><th>Mã</th><th>Cặp VĐV</th>
+            <th class="num">Trận</th><th class="num">Thắng</th><th class="num">Thua</th>
+            <th class="num">Điểm số</th><th class="num">HS</th>
+          </tr></thead>
+          <tbody>
+            ${g.list.map((t, i) => {
+              const hs = t.pf - t.pa;
+              const q = isNam && i < 2;
+              return `<tr class="clickable ${q ? 'qualify' : ''}" data-tkey="${esc(g.cat + '|' + t.code)}">
+                <td class="num"><span class="rank-chip ${q ? 'top' : ''}">${i + 1}</span></td>
+                <td><strong>${esc(t.code)}</strong></td>
+                <td><strong>${esc(t.name)}</strong><div class="team-meta">${esc(t.cls)}</div></td>
+                <td class="num">${t.mp}</td>
+                <td class="num" style="color:var(--green);font-weight:700">${t.w}</td>
+                <td class="num" style="color:var(--danger)">${t.l}</td>
+                <td class="num">${t.pf}-${t.pa}</td>
+                <td class="num" style="font-weight:700">${hs > 0 ? '+' + hs : hs}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderBracket(standings) {
+  const bk1 = state.matches.find(m => m.code === 'BK1');
+  const bk2 = state.matches.find(m => m.code === 'BK2');
+  const ck = state.matches.find(m => m.code === 'CK');
+
+  const card = (m, label, extraCls = '') => {
+    if (!m) return '';
+    const [t1, t2] = resolveKnockoutNames(m, standings);
+    const sc = getEffectiveScore(m);
+    const win = getWinnerSide(m);
+    const done = sc.s1 !== null && sc.s2 !== null;
+    return `<div class="b-card ${extraCls}" data-mid="${m.id}">
+      <div class="b-head"><span>${esc(label)} • Sân ${esc(m.court)}</span><span>${done ? 'Hoàn thành' : 'Chưa đấu'}</span></div>
+      <div class="b-team ${win === 1 ? 'win' : ''}"><span>${esc(t1.name)} ${t1.cls ? `<small style="opacity:.7">(${esc(t1.cls)})</small>` : ''}</span><span class="b-score">${done ? sc.s1 : '—'}</span></div>
+      <div class="b-team ${win === 2 ? 'win' : ''}"><span>${esc(t2.name)} ${t2.cls ? `<small style="opacity:.7">(${esc(t2.cls)})</small>` : ''}</span><span class="b-score">${done ? sc.s2 : '—'}</span></div>
+    </div>`;
+  };
+
+  let champName = 'Chưa xác định';
+  if (ck && getWinnerSide(ck)) {
+    const [ct1, ct2] = resolveKnockoutNames(ck, standings);
+    const w = getWinnerSide(ck) === 1 ? ct1 : ct2;
+    champName = `${w.name}${w.cls ? ` (${w.cls})` : ''}`;
+  }
+
+  $('bracket-container').innerHTML = `
+    <div class="bracket-col">
+      <div class="bracket-label">Bán kết</div>
+      ${card(bk1, 'BK1: Nhất A vs Nhì B')}
+      ${card(bk2, 'BK2: Nhất B vs Nhì A')}
+    </div>
+    <div class="bracket-col">
+      <div class="bracket-label">Chung kết</div>
+      ${card(ck, 'CK: Đôi nam', 'final')}
+    </div>
+    <div class="champion-box">
+      <div class="trophy">🏆</div>
+      <h3>Vô địch Đôi nam</h3>
+      <div class="champ-name">${esc(champName)}</div>
+    </div>`;
+}
+
+function renderTeams(standings) {
+  const q = cleanSpace($('t-search').value).toLowerCase();
+  const cat = $('t-cat').value;
+  let cards = [];
+  for (const g of Object.values(standings)) {
+    if (cat && g.cat !== cat) continue;
+    for (const t of g.list) {
+      if (q && !`${t.name} ${t.cls} ${t.code} ${g.cat}`.toLowerCase().includes(q)) continue;
+      cards.push({ ...t, cat: g.cat, group: g.group });
+    }
+  }
+  if (!cards.length) {
+    $('teams-container').innerHTML = '<div class="card empty">Không tìm thấy cặp VĐV phù hợp.</div>';
+    return;
+  }
+  $('teams-container').innerHTML = cards.map(t => `
+    <div class="team-card" data-tkey="${esc(t.cat + '|' + t.code)}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-badge ${catClass(t.cat)}">${esc(t.cat)}</span>
+        <span class="code-badge">${esc(t.code)}</span>
+      </div>
+      <div style="font-size:15px;font-weight:800;margin-top:8px">${esc(t.name)}</div>
+      <div class="team-meta">Lớp: <strong>${esc(t.cls || '—')}</strong> • ${t.mp}/${t.totalMatches} trận (${t.w}T - ${t.l}B)</div>
+      <div class="athlete-chips">
+        ${t.players.map(p => `<span class="athlete-chip"><span class="avatar">${esc(p.slice(0,1).toUpperCase())}</span>${esc(p)}</span>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+/* MODALS */
+function openMatchModal(id) {
+  const m = state.matches.find(x => x.id === Number(id));
+  if (!m) return;
+  const standings = computeStandings();
+  const [t1, t2] = resolveKnockoutNames(m, standings);
+  const sc = getEffectiveScore(m);
+  const done = sc.s1 !== null && sc.s2 !== null;
+  const win = getWinnerSide(m);
+
+  $('m-badges').innerHTML = `
+    <span class="cat-badge ${catClass(m.cat)}">${esc(m.cat)}</span>
+    <span class="code-badge ${m.isKO ? 'ko' : ''}">${esc(m.code)}</span>
+    <span class="court-badge">Sân ${esc(m.court)}</span>`;
+
+  const renderSide = (t, label, isWin) => `
+    <div class="vs-team ${isWin ? 'win' : ''}">
+      <div class="vs-team-code">${esc(label)} ${isWin ? '• THẮNG 🏆' : ''}</div>
+      <div class="vs-team-title">${esc(t.name)}</div>
+      <div class="vs-team-class">${t.cls ? 'Lớp: ' + esc(t.cls) : ''}</div>
+      ${t.players && t.players.length ? `<div class="athlete-chips">${t.players.map(p => `<span class="athlete-chip"><span class="avatar">${esc(p.slice(0,1).toUpperCase())}</span>${esc(p)}</span>`).join('')}</div>` : '<div class="team-meta" style="margin-top:8px">Chờ kết quả vòng bảng</div>'}
+    </div>`;
+
+  $('m-body').innerHTML = `
+    <div class="team-meta" style="margin-bottom:12px">🕒 ${esc(cleanSpace(m.session.replace(/\(\.\.\.h\.\.\.\)/g, '')))} • Địa điểm: ${esc(state.meta.venue)}</div>
+    <div class="vs-grid">
+      ${renderSide(t1, m.code1 || 'Đội 1', win === 1)}
+      <div class="vs-center">
+        <div class="vs-score ${done ? 'done' : ''}">${done ? `${sc.s1} - ${sc.s2}` : 'VS'}</div>
+        ${sc.detail ? `<div class="team-meta" style="text-align:center;margin-top:4px">${esc(sc.detail)}</div>` : ''}
+      </div>
+      ${renderSide(t2, m.code2 || 'Đội 2', win === 2)}
+    </div>
+    <form class="score-editor" id="score-form">
+      <h4>✏️ Cập nhật tỉ số nhanh ${sc.manual ? '(Đang dùng tỉ số sửa tay)' : ''}</h4>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Tỉ số / Điểm — ${esc(t1.name)}</label>
+          <input type="number" min="0" step="1" id="in-s1" value="${sc.s1 ?? ''}" placeholder="VD: 2 hoặc 21">
+        </div>
+        <div class="form-field">
+          <label>Tỉ số / Điểm — ${esc(t2.name)}</label>
+          <input type="number" min="0" step="1" id="in-s2" value="${sc.s2 ?? ''}" placeholder="VD: 1 hoặc 18">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Chi tiết set / Ghi chú (tùy chọn)</label>
+        <input type="text" id="in-detail" value="${esc(sc.detail)}" placeholder="VD: 21-15, 18-21, 21-16">
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-danger" id="btn-clear-score">Xóa tỉ số</button>
+        <button type="submit" class="btn-primary">💾 Lưu tỉ số</button>
+      </div>
+    </form>`;
+
+  $('score-form').onsubmit = (e) => {
+    e.preventDefault();
+    const s1 = parseNum($('in-s1').value);
+    const s2 = parseNum($('in-s2').value);
+    const detail = cleanSpace($('in-detail').value);
+    if ((s1 === null) !== (s2 === null)) { toast('Vui lòng nhập đủ tỉ số cho cả 2 đội.'); return; }
+    state.overrides[m.key] = { s1, s2, detail };
+    saveOverrides();
+    renderAll();
+    $('match-modal').close();
+    toast(`Đã lưu tỉ số trận ${m.code}!`);
+  };
+  $('btn-clear-score').onclick = () => {
+    delete state.overrides[m.key];
+    saveOverrides();
+    renderAll();
+    $('match-modal').close();
+    toast(`Đã xóa tỉ số sửa tay của trận ${m.code}.`);
+  };
+  $('match-modal').showModal();
+}
+
+function openTeamModal(tkey) {
+  const [cat, code] = tkey.split('|');
+  const standings = computeStandings();
+  const list = state.matches.filter(m => m.cat === cat && !m.isKO && (m.code1 === code || m.code2 === code));
+  if (!list.length) return;
+  const g = standings[`${cat}|${code[0]}`];
+  const info = g?.list.find(t => t.code === code);
+  $('tm-title').textContent = `${cat} • ${code} — ${info?.name || ''}`;
+  $('tm-body').innerHTML = `
+    <div style="margin-bottom:12px">
+      <div class="team-meta">Lớp: <strong>${esc(info?.cls || '—')}</strong> • Đã đấu: <strong>${info?.mp}/${info?.totalMatches}</strong> • Thắng/Thua: <strong>${info?.w}T - ${info?.l}B</strong> • Điểm: <strong>${info?.pf}-${info?.pa}</strong></div>
+      <div class="athlete-chips">${(info?.players || []).map(p => `<span class="athlete-chip"><span class="avatar">${esc(p.slice(0,1).toUpperCase())}</span>${esc(p)}</span>`).join('')}</div>
+    </div>
+    <h4 style="margin:12px 0 6px;font-size:13px;color:var(--muted);text-transform:uppercase">Lịch thi đấu của cặp này</h4>
+    <div class="mini-list">
+      ${list.map(m => {
+        const sc = getEffectiveScore(m);
+        const done = sc.s1 !== null && sc.s2 !== null;
+        return `<div class="mini-match" data-mid="${m.id}">
+          <div><strong>${esc(m.code)}</strong> • Sân ${esc(m.court)}<div class="team-meta">${esc(m.rawPlayers)}</div></div>
+          <span class="score-box ${done ? 'done' : ''}" style="min-width:66px"><span class="score-main" style="font-size:14px">${done ? `${sc.s1}-${sc.s2}` : 'vs'}</span></span>
+        </div>`;
+      }).join('')}
+    </div>`;
+  $('team-modal').showModal();
+}
+
+/* FILE IMPORT / AUTO-RELOAD / EXPORT */
+function updateSyncBadge(label, live = true) {
+  $('sync-text').textContent = label;
+  $('sync-dot').classList.toggle('idle', !live);
+}
+
+async function readFileObject(file, keepOverrideCheck = false) {
+  const name = file.name;
+  const ext = name.split('.').pop().toLowerCase();
+  let rows;
+  if (ext === 'csv') {
+    rows = parseCSV(await file.text());
+  } else if (window.XLSX) {
+    const buf = await file.arrayBuffer();
+    const wb = XLSX.read(buf, { type: 'array' });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' });
+  } else {
+    toast('Không có kết nối Internet để đọc .xlsx. Vui lòng lưu thành file .csv!');
+    return false;
+  }
+  const parsed = parseRowsToTournament(rows);
+  if (!parsed.matches.length) {
+    toast('Không tìm thấy dữ liệu trận đấu trong file.');
+    return false;
+  }
+  state.meta = parsed.meta;
+  state.matches = parsed.matches;
+  state.hasAward = parsed.hasAward;
+  state.fileName = name;
+  state.lastModified = file.lastModified;
+
+  // Khi file Excel có cột tỉ số cho trận nào, ưu tiên dữ liệu mới nhất từ file Excel
+  if (keepOverrideCheck) {
+    for (const m of state.matches) {
+      if (m.fileS1 !== null && m.fileS2 !== null) delete state.overrides[m.key];
+    }
+    saveOverrides();
+  }
+
+  renderAll();
+  const timeStr = new Date().toLocaleTimeString('vi-VN');
+  updateSyncBadge(`${name} • ${timeStr}`, true);
+  toast(`Đã cập nhật ${parsed.matches.length} trận từ ${name}`);
+  return true;
+}
+
+async function openFilePicker() {
+  if (window.showOpenFilePicker) {
+    try {
+      const [handle] = await window.showOpenFilePicker({
+        types: [{ description: 'Excel / CSV', accept: {
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
+          'application/vnd.ms-excel': ['.xls'],
+          'text/csv': ['.csv']
+        }}]
+      });
+      state.fileHandle = handle;
+      $('btn-reload').disabled = false;
+      const file = await handle.getFile();
+      await readFileObject(file, true);
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+    }
+  }
+  $('file-input').click();
+}
+
+async function reloadLinkedFile(silent = false) {
+  if (!state.fileHandle) {
+    if (location.protocol.startsWith('http')) await loadHostedCSV(silent);
+    return;
+  }
+  try {
+    const file = await state.fileHandle.getFile();
+    if (silent && file.lastModified === state.lastModified) return;
+    await readFileObject(file, true);
+  } catch (e) {
+    if (!silent) toast('Không thể đọc lại file. Hãy nạp lại file Excel.');
+  }
+}
+
+async function loadHostedCSV(silent = false) {
+  if (!location.protocol.startsWith('http')) return;
+  try {
+    const res = await fetch(`./lich-thi-dau-qltn-2026.csv?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const rows = parseCSV(await res.text());
+    const parsed = parseRowsToTournament(rows);
+    if (!parsed.matches.length) return;
+    state.meta = parsed.meta;
+    state.matches = parsed.matches;
+    state.hasAward = parsed.hasAward;
+    $('btn-reload').disabled = false;
+    renderAll();
+    updateSyncBadge(`Online • ${new Date().toLocaleTimeString('vi-VN')}`, true);
+    if (!silent) toast('Đã cập nhật dữ liệu mới nhất từ máy chủ.');
+  } catch { /* fallback to built-in DEFAULT_CSV */ }
+}
+
+function buildExportRows() {
+  const rows = [
+    [state.meta.title, '', '', '', '', '', '', ''],
+    ['LỊCH THI ĐẤU CẦU LÔNG', '', '', '', '', '', '', ''],
+    [`I. Thời gian: ${state.meta.time}`, '', '', '', '', '', '', ''],
+    [`II. Địa điểm: ${state.meta.venue}`, '', '', '', '', '', '', ''],
+    ['', '', '', '', '', '', '', ''],
+    ['Buổi / Ngày', 'Nội dung', 'Mã trận', 'Tên VĐV', 'Sân', 'Tỉ số đội 1', 'Tỉ số đội 2', 'Chi tiết set / Ghi chú']
+  ];
+  let prevSes = '';
+  for (const m of state.matches) {
+    const sc = getEffectiveScore(m);
+    const sesLabel = m.session !== prevSes ? m.session : '';
+    prevSes = m.session;
+    rows.push([sesLabel, ` - ${m.cat}`, m.code, m.rawPlayers, m.court, sc.s1 ?? '', sc.s2 ?? '', sc.detail ?? '']);
+  }
+  if (state.hasAward) rows.push(['', 'Trao thưởng', '', '', '', '', '', '']);
+  rows.push(['', '', 'BAN TỔ CHỨC', '', '', '', '', '']);
+  return rows;
+}
+
+function downloadRows(rows, baseName) {
+  if (window.XLSX) {
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols'] = [{ wch: 24 }, { wch: 15 }, { wch: 10 }, { wch: 44 }, { wch: 6 }, { wch: 12 }, { wch: 12 }, { wch: 26 }];
+    XLSX.utils.book_append_sheet(wb, ws, 'LichDau');
+    XLSX.writeFile(wb, `${baseName}.xlsx`);
+    toast(`Đã tải file ${baseName}.xlsx`);
+  } else {
+    const csv = '\uFEFF' + rows.map(r => r.map(v => {
+      const s = String(v ?? '');
+      return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `${baseName}.csv`;
+    a.click();
+    toast(`Đã tải file ${baseName}.csv`);
+  }
+}
+
+/* EVENT BINDINGS */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    ['schedule', 'standings', 'bracket', 'teams'].forEach(t => $(`tab-${t}`).classList.toggle('hidden', t !== btn.dataset.tab));
+  };
+});
+
+['f-search', 'f-session', 'f-cat', 'f-court', 'f-status', 't-search', 't-cat'].forEach(id => {
+  $(id).addEventListener('input', () => renderAll());
+  $(id).addEventListener('change', () => renderAll());
+});
+
+document.addEventListener('click', (e) => {
+  const mEl = e.target.closest('[data-mid]');
+  if (mEl) {
+    if ($('team-modal').open) $('team-modal').close();
+    openMatchModal(mEl.dataset.mid);
+    return;
+  }
+  const tEl = e.target.closest('[data-tkey]');
+  if (tEl) openTeamModal(tEl.dataset.tkey);
+});
+
+$('m-close').onclick = () => $('match-modal').close();
+$('tm-close').onclick = () => $('team-modal').close();
+$('btn-open').onclick = openFilePicker;
+$('file-input').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (f) { state.fileHandle = null; $('btn-reload').disabled = true; await readFileObject(f, true); }
+  e.target.value = '';
+};
+$('btn-reload').onclick = () => reloadLinkedFile(false);
+$('chk-auto').onchange = (e) => {
+  clearInterval(state.autoTimer);
+  if (e.target.checked) {
+    if (!state.fileHandle) {
+      toast('Hãy bấm "Nạp file Excel / CSV" trước để bật tự động cập nhật.');
+      e.target.checked = false;
+      return;
+    }
+    state.autoTimer = setInterval(() => reloadLinkedFile(true), 5000);
+    toast('Đã bật tự động cập nhật mỗi 5 giây!');
+  }
+};
+$('btn-export').onclick = () => downloadRows(buildExportRows(), 'lich-dau-ti-so-qltn-2026');
+$('btn-template').onclick = () => {
+  const parsed = parseRowsToTournament(parseCSV(DEFAULT_CSV));
+  const rows = [
+    [parsed.meta.title, '', '', '', '', '', '', ''],
+    ['LỊCH THI ĐẤU CẦU LÔNG', '', '', '', '', '', '', ''],
+    [`I. Thời gian: ${parsed.meta.time}`, '', '', '', '', '', '', ''],
+    [`II. Địa điểm: ${parsed.meta.venue}`, '', '', '', '', '', '', ''],
+    ['', '', '', '', '', '', '', ''],
+    ['Buổi / Ngày', 'Nội dung', 'Mã trận', 'Tên VĐV', 'Sân', 'Tỉ số đội 1', 'Tỉ số đội 2', 'Chi tiết set / Ghi chú']
+  ];
+  let prev = '';
+  for (const m of parsed.matches) {
+    rows.push([m.session !== prev ? m.session : '', ` - ${m.cat}`, m.code, m.rawPlayers, m.court, '', '', '']);
+    prev = m.session;
+  }
+  downloadRows(rows, 'mau-nhap-ti-so-qltn-2026');
+};
+$('btn-reset').onclick = () => {
+  if (!Object.keys(state.overrides).length) { toast('Không có tỉ số sửa tay nào.'); return; }
+  if (confirm('Xóa toàn bộ tỉ số đã sửa tay trên trình duyệt?')) {
+    state.overrides = {};
+    saveOverrides();
+    renderAll();
+    toast('Đã đặt lại tỉ số mặc định.');
+  }
+};
+
+// Drag & Drop Excel/CSV anywhere
+let dragCount = 0;
+window.addEventListener('dragenter', (e) => { e.preventDefault(); dragCount++; $('drop-overlay').classList.add('show'); });
+window.addEventListener('dragover', (e) => e.preventDefault());
+window.addEventListener('dragleave', () => { if (--dragCount <= 0) { dragCount = 0; $('drop-overlay').classList.remove('show'); } });
+window.addEventListener('drop', async (e) => {
+  e.preventDefault(); dragCount = 0; $('drop-overlay').classList.remove('show');
+  const f = e.dataTransfer.files[0];
+  if (f) { state.fileHandle = null; $('btn-reload').disabled = true; await readFileObject(f, true); }
+});
+
+// Init
+loadOverrides();
+const initParsed = parseRowsToTournament(parseCSV(DEFAULT_CSV));
+state.meta = initParsed.meta;
+state.matches = initParsed.matches;
+state.hasAward = initParsed.hasAward;
+renderAll();
+loadHostedCSV(true);
+</script>
+</body>
+</html>
