@@ -4,404 +4,495 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Giải Cầu Lông Sinh Viên Khoa QLTN 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
 <style>
   :root {
-    --bg: #f4f6f8;
+    --bg: #f2f5f3;
     --surface: #ffffff;
-    --surface-2: #f8fafc;
-    --border: #e2e8f0;
-    --text: #0f172a;
-    --muted: #64748b;
-    --brand: #0f766e;
-    --brand-dark: #115e59;
-    --brand-soft: #ccfbf1;
-    --nam: #0369a1;
+    --surface-2: #f7faf8;
+    --border: #dce4df;
+    --border-strong: #c5d1ca;
+    --text: #111c18;
+    --muted: #5a6b63;
+    --court: #084c38;
+    --court-mid: #0b664b;
+    --court-soft: #e3f3ec;
+    --scorebug: #111c18;
+    --nam: #0284c7;
     --nam-soft: #e0f2fe;
-    --nu: #be123c;
-    --nu-soft: #ffe4e6;
+    --nu: #be185d;
+    --nu-soft: #fce7f3;
     --namnu: #6d28d9;
     --namnu-soft: #ede9fe;
-    --amber: #b45309;
-    --amber-soft: #fef3c7;
-    --green: #15803d;
-    --green-soft: #dcfce7;
-    --danger: #b91c1c;
-    --radius: 12px;
-    --shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 1px 2px rgba(15, 23, 42, .04);
-    --shadow-lg: 0 20px 50px rgba(15, 23, 42, .18);
+    --gold: #b45309;
+    --gold-soft: #fef6df;
+    --gold-line: #eab308;
+    --win: #157347;
+    --win-soft: #e6f6ee;
+    --lose: #c0392b;
+    --lose-soft: #fdecec;
+    --radius: 10px;
+    --shadow-sm: 0 1px 2px rgba(17, 28, 24, .05);
+    --shadow-md: 0 6px 20px rgba(17, 28, 24, .07);
+    --shadow-lg: 0 24px 56px rgba(17, 28, 24, .22);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.45;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }
-  .container { max-width: 1280px; margin: 0 auto; padding: 0 16px 48px; }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 18px 56px; }
+  svg.ico { width: 15px; height: 15px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* Header */
+  /* Broadcast Hero Header with subtle badminton court geometry */
   header {
-    background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(115deg, rgba(6, 56, 41, .97) 0%, rgba(11, 102, 75, .94) 65%, rgba(8, 76, 56, .98) 100%);
     color: #fff;
-    padding: 20px 0 22px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 18px rgba(15, 118, 110, .18);
+    padding: 26px 0 54px;
+    border-bottom: 3px solid var(--gold-line);
+  }
+  header::before {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none; opacity: .12;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.7) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.7) 1px, transparent 1px);
+    background-size: 160px 80px;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 75%, transparent 100%);
   }
   .header-inner {
-    max-width: 1280px; margin: 0 auto; padding: 0 16px;
-    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+    position: relative; z-index: 1;
+    max-width: 1240px; margin: 0 auto; padding: 0 18px;
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
   }
-  .brand-title { display: flex; align-items: center; gap: 14px; }
+  .brand-title { display: flex; align-items: center; gap: 16px; }
   .logo-badge {
-    width: 48px; height: 48px; border-radius: 14px;
-    background: rgba(255,255,255,.16);
-    display: grid; place-items: center; font-size: 24px;
-    border: 1px solid rgba(255,255,255,.22);
-    flex-shrink: 0;
+    width: 54px; height: 54px; border-radius: 14px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.24);
+    display: grid; place-items: center; flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
   }
-  h1 { margin: 0; font-size: clamp(18px, 2.4vw, 24px); letter-spacing: -.01em; font-weight: 800; }
-  .meta-line { font-size: 13px; opacity: .9; margin-top: 3px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .logo-badge svg { width: 30px; height: 30px; color: #fde68a; }
+  h1 {
+    margin: 0;
+    font-size: clamp(18px, 2.3vw, 25px);
+    letter-spacing: -.02em; font-weight: 800; line-height: 1.22;
+  }
+  .meta-line {
+    font-size: 13px; color: rgba(255,255,255,.86); margin-top: 6px;
+    display: flex; flex-wrap: wrap; gap: 8px 18px;
+  }
+  .meta-item { display: inline-flex; align-items: center; gap: 6px; }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .sync-pill {
     display: inline-flex; align-items: center; gap: 7px;
-    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22);
+    background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.2);
     padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
-  .dot.idle { background: #fbbf24; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.22); }
+  .dot.idle { background: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.2); }
 
-  /* Toolbar / Excel Sync Card */
+  /* Unified Scoreboard Stats Strip (overlaps hero edge cleanly) */
+  .kpi-grid {
+    position: relative; z-index: 2;
+    margin: -34px 0 20px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .kpi {
+    padding: 16px 20px;
+    position: relative;
+  }
+  .kpi + .kpi::before {
+    content: ""; position: absolute; left: 0; top: 18%; bottom: 18%;
+    width: 1px; background: var(--border);
+  }
+  .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .kpi-val {
+    font-size: 26px; font-weight: 800; margin-top: 2px; line-height: 1.15;
+    font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+  }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .progress-track {
+    height: 4px; border-radius: 999px; background: var(--border);
+    margin-top: 8px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--win); border-radius: 999px;
+    width: 0%; transition: width .35s ease;
+  }
+
+  /* Toolbar / Admin Console */
   .sync-bar {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 12px 14px; margin-bottom: 16px; box-shadow: var(--shadow);
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--court);
+    border-radius: var(--radius);
+    padding: 13px 16px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
   }
   .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   button, .btn {
-    appearance: none; border: 1px solid var(--border); background: var(--surface);
+    appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
     color: var(--text); font: inherit; font-size: 13px; font-weight: 600;
-    padding: 8px 13px; border-radius: 9px; cursor: pointer;
+    padding: 8px 13px; border-radius: 8px; cursor: pointer;
     display: inline-flex; align-items: center; gap: 6px;
-    transition: background .15s, border-color .15s, transform .08s;
+    transition: background .15s, border-color .15s, color .15s;
   }
-  button:hover { background: var(--surface-2); border-color: #cbd5e1; }
-  button:active { transform: translateY(1px); }
-  button:disabled { opacity: .5; cursor: not-allowed; }
-  .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
-  .btn-primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
-  .btn-soft { background: var(--brand-soft); border-color: #99f6e4; color: var(--brand-dark); }
-  .btn-danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
-  .btn-danger:hover { background: #fee2e2; }
+  button:hover, .btn:hover { background: var(--surface-2); border-color: #9eb0a6; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--court-mid); outline-offset: 2px;
+  }
+  button:disabled { opacity: .48; cursor: not-allowed; }
+  .btn-primary { background: var(--court); border-color: var(--court); color: #fff; }
+  .btn-primary:hover { background: var(--court-mid); border-color: var(--court-mid); }
+  .btn-soft { background: var(--court-soft); border-color: #b7dfd0; color: var(--court); }
+  .btn-soft:hover { background: #d2ece1; }
+  .btn-publish { background: #0369a1; border-color: #0369a1; color: #fff; }
+  .btn-publish:hover { background: #075985; border-color: #075985; }
+  .btn-danger { color: var(--lose); border-color: #f3c2be; background: var(--lose-soft); }
+  .btn-danger:hover { background: #fbdada; }
   .toggle-label {
-    display: inline-flex; align-items: center; gap: 6px; font-size: 13px;
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500;
     color: var(--muted); cursor: pointer; user-select: none; padding: 4px 6px;
   }
-  .toggle-label input { accent-color: var(--brand); width: 15px; height: 15px; }
+  .toggle-label input { accent-color: var(--court); width: 15px; height: 15px; }
 
-  /* KPI Strip */
-  .kpi-grid {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
-  }
-  .kpi {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 14px 16px; box-shadow: var(--shadow);
-  }
-  .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  .kpi-val { font-size: 26px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
-  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-  /* Tabs */
+  /* Navigation Tabs */
   .tabs {
-    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
-    border-bottom: 2px solid var(--border); padding-bottom: 0;
+    display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-strong);
   }
   .tab-btn {
-    border: none; background: transparent; border-radius: 10px 10px 0 0;
-    padding: 10px 16px; font-size: 14px; font-weight: 700; color: var(--muted);
-    border-bottom: 3px solid transparent; margin-bottom: -2px;
+    border: none; background: transparent; border-radius: 8px 8px 0 0;
+    padding: 11px 16px; font-size: 14px; font-weight: 700; color: var(--muted);
+    border-bottom: 3px solid transparent; margin-bottom: -1px;
   }
-  .tab-btn:hover { background: rgba(15,118,110,.06); color: var(--text); }
-  .tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); background: rgba(15,118,110,.05); }
+  .tab-btn:hover { color: var(--text); background: rgba(8, 76, 56, .04); border-color: transparent; }
+  .tab-btn.active { color: var(--court); border-bottom-color: var(--court); background: transparent; }
 
-  /* Filters */
+  /* Filter Bar */
   .filters {
     display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 10px 12px; box-shadow: var(--shadow);
+    border-radius: var(--radius); padding: 10px 12px; box-shadow: var(--shadow-sm);
   }
   .filters input, .filters select {
-    font: inherit; font-size: 13px; padding: 7px 10px; border: 1px solid var(--border);
-    border-radius: 8px; background: var(--surface); color: var(--text);
+    font: inherit; font-size: 13px; padding: 8px 11px; border: 1px solid var(--border-strong);
+    border-radius: 7px; background: var(--surface); color: var(--text);
   }
-  .filters input[type="search"] { flex: 1 1 210px; min-width: 180px; }
+  .filters input[type="search"] { flex: 1 1 220px; min-width: 190px; }
 
-  /* Session Blocks & Match Rows */
+  /* Session Blocks & Broadcast Match Rows */
   .session-block {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    margin-bottom: 18px; overflow: hidden; box-shadow: var(--shadow);
+    margin-bottom: 18px; overflow: hidden; box-shadow: var(--shadow-sm);
   }
   .session-head {
     background: var(--surface-2); border-bottom: 1px solid var(--border);
-    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .session-title { font-size: 15px; font-weight: 800; color: var(--text); }
-  .session-count { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .session-title {
+    font-size: 14px; font-weight: 800; color: var(--text);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .session-count {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
   .match-list { display: grid; }
   .match-row {
     display: grid;
-    grid-template-columns: 70px 104px 64px 86px minmax(0, 1fr) 128px minmax(0, 1fr) 86px 72px;
+    grid-template-columns: 66px 104px 64px 82px minmax(0, 1fr) 136px minmax(0, 1fr) 82px 58px;
     align-items: center; gap: 8px;
-    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    padding: 12px 16px 12px 14px;
+    border-bottom: 1px solid var(--border);
+    border-left: 3px solid transparent;
     cursor: pointer; transition: background .12s;
   }
+  .match-row.accent-nam { border-left-color: var(--nam); }
+  .match-row.accent-nu { border-left-color: var(--nu); }
+  .match-row.accent-namnu { border-left-color: var(--namnu); }
+  .match-row:last-child { border-bottom: none; }
+  .match-row:hover { background: #f2f9f5; }
+  .match-row.ko { background: #fffdf5; border-left-color: var(--gold-line); }
+  .match-row.ko:hover { background: var(--gold-soft); }
+
   .res-slot { display: flex; justify-content: center; }
   .res-pill {
     display: inline-flex; align-items: center; justify-content: center;
-    min-width: 72px; padding: 4px 10px; border-radius: 999px;
-    font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+    min-width: 68px; padding: 4px 10px; border-radius: 6px;
+    font-size: 11px; font-weight: 800; letter-spacing: .03em;
     white-space: nowrap; border: 1px solid transparent;
   }
-  .res-pill.win { background: var(--green-soft); color: var(--green); border-color: #86efac; }
-  .res-pill.lose { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
-  .res-pill.draw { background: var(--amber-soft); color: var(--amber); border-color: #fcd34d; }
-  .res-pill.idle { background: var(--surface-2); color: #94a3b8; border-color: var(--border); font-weight: 600; }
-  .sets-table-wrap {
-    margin: 0 0 14px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
-    background: var(--surface);
-  }
-  .sets-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .sets-table th { background: var(--surface-2); text-align: center; font-size: 11px; padding: 7px 10px; }
-  .sets-table th:first-child { text-align: left; padding-left: 14px; }
-  .sets-table td { text-align: center; padding: 8px 10px; font-variant-numeric: tabular-nums; font-size: 14px; border-bottom: 1px solid var(--border); }
-  .sets-table td:first-child { text-align: left; padding-left: 14px; font-weight: 700; font-size: 13px; }
-  .sets-table tr:last-child td { border-bottom: none; }
-  .sets-table td.set-win { color: var(--green); font-weight: 800; background: #f0fdf4; }
-  .set-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
-  .set-input-box {
-    border: 1px solid var(--border); border-radius: 9px; padding: 8px; background: #fff;
-  }
-  .set-input-box .set-lbl { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; text-align: center; }
-  .set-pair { display: flex; align-items: center; gap: 4px; }
-  .set-pair input {
-    width: 100%; min-width: 0; font: inherit; font-size: 14px; font-weight: 700; text-align: center;
-    padding: 5px 4px; border: 1px solid #cbd5e1; border-radius: 7px; font-variant-numeric: tabular-nums;
-  }
-  .match-row:last-child { border-bottom: none; }
-  .match-row:hover { background: #f0fdfa; }
-  .match-row.played { background: #fcfffe; }
-  .match-row.ko { background: #fffbeb; }
-  .match-row.ko:hover { background: #fef3c7; }
+  .res-pill.win { background: var(--win-soft); color: var(--win); border-color: #a9dec4; }
+  .res-pill.lose { background: var(--lose-soft); color: var(--lose); border-color: #f4c6c2; }
+  .res-pill.draw { background: var(--gold-soft); color: var(--gold); border-color: #f5d07a; }
+  .res-pill.idle { background: transparent; color: #b4c0b9; border-color: var(--border); font-weight: 500; }
+
   .court-badge {
     display: inline-flex; align-items: center; justify-content: center;
-    background: #f1f5f9; color: #334155; font-weight: 700; font-size: 12px;
-    padding: 4px 8px; border-radius: 7px; white-space: nowrap;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    font-weight: 700; font-size: 12px; padding: 4px 8px; border-radius: 6px;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
   }
   .cat-badge {
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; white-space: nowrap;
   }
   .cat-nam { background: var(--nam-soft); color: var(--nam); }
   .cat-nu { background: var(--nu-soft); color: var(--nu); }
   .cat-namnu { background: var(--namnu-soft); color: var(--namnu); }
   .code-badge {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px; font-weight: 800; color: #334155;
-    background: #e2e8f0; padding: 3px 8px; border-radius: 6px; text-align: center;
+    font-size: 12px; font-weight: 800; color: var(--text);
+    background: #ebefed; padding: 4px 8px; border-radius: 6px; text-align: center;
+    font-variant-numeric: tabular-nums;
   }
-  .code-badge.ko { background: var(--amber-soft); color: var(--amber); }
+  .code-badge.ko { background: var(--gold-soft); color: var(--gold); border: 1px solid #f5d07a; }
+
   .team-cell { min-width: 0; }
   .team-cell.left { text-align: right; }
   .team-name { font-size: 14px; font-weight: 700; color: var(--text); word-break: break-word; }
   .team-meta { font-size: 12px; color: var(--muted); margin-top: 1px; }
-  .team-cell.winner .team-name { color: var(--green); }
+  .team-cell.winner .team-name { color: var(--win); }
+
+  /* TV Scorebug Center Tile */
   .score-box {
     text-align: center; background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 9px; padding: 5px 8px; font-variant-numeric: tabular-nums;
+    border-radius: 8px; padding: 5px 8px; font-variant-numeric: tabular-nums;
   }
-  .score-box.done { background: var(--green-soft); border-color: #86efac; }
-  .score-main { font-size: 16px; font-weight: 800; letter-spacing: .04em; color: var(--text); }
-  .score-box.done .score-main { color: var(--green); }
-  .score-sub { font-size: 11px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row-action { font-size: 12px; font-weight: 600; color: var(--brand); text-align: right; }
+  .score-box.done { background: var(--scorebug); border-color: var(--scorebug); }
+  .score-main { font-size: 16px; font-weight: 800; letter-spacing: .04em; color: var(--muted); line-height: 1.25; }
+  .score-box.done .score-main { color: #ffffff; }
+  .score-sub { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .score-box.done .score-sub { color: #a7f3d0; }
+  .row-action { font-size: 12px; font-weight: 700; color: var(--court); text-align: right; }
 
   .award-row {
-    padding: 13px 16px; background: linear-gradient(90deg, #fef3c7, #fffbeb);
-    display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--amber);
+    padding: 14px 18px; background: linear-gradient(90deg, var(--gold-soft), #fffdf5);
+    border-top: 1px solid #f5d07a;
+    display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--gold);
     font-size: 14px;
+  }
+
+  /* Per-set table & editor */
+  .sets-table-wrap {
+    margin: 0 0 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    background: var(--surface);
+  }
+  .sets-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .sets-table th { background: var(--surface-2); text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 8px 10px; }
+  .sets-table th:first-child { text-align: left; padding-left: 14px; }
+  .sets-table td { text-align: center; padding: 9px 10px; font-variant-numeric: tabular-nums; font-size: 14px; border-bottom: 1px solid var(--border); }
+  .sets-table td:first-child { text-align: left; padding-left: 14px; font-weight: 700; font-size: 13px; }
+  .sets-table tr:last-child td { border-bottom: none; }
+  .sets-table td.set-win { color: var(--win); font-weight: 800; background: var(--win-soft); }
+  .set-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .set-input-box { border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px; background: #fff; }
+  .set-input-box .set-lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-align: center; }
+  .set-pair { display: flex; align-items: center; gap: 5px; }
+  .set-pair input {
+    width: 100%; min-width: 0; font: inherit; font-size: 14px; font-weight: 700; text-align: center;
+    padding: 6px 4px; border: 1px solid var(--border-strong); border-radius: 6px; font-variant-numeric: tabular-nums;
   }
 
   /* Standings */
   .standings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    overflow: hidden; box-shadow: var(--shadow);
+    overflow: hidden; box-shadow: var(--shadow-sm);
   }
   .card-head {
-    padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+    padding: 13px 16px; border-bottom: 1px solid var(--border); background: var(--surface-2);
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .card-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-  th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: #fff; font-weight: 700; }
+  th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { font-size: 12px; color: var(--muted); background: #fff; font-weight: 700; }
   td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; }
   tr:last-child td { border-bottom: none; }
-  tbody tr.clickable:hover { background: #f0fdfa; cursor: pointer; }
-  tr.qualify td:first-child { box-shadow: inset 4px 0 0 var(--brand); }
+  tbody tr.clickable:hover { background: #f2f9f5; cursor: pointer; }
+  tr.qualify td:first-child { box-shadow: inset 4px 0 0 var(--court); }
   .rank-chip {
-    display: inline-grid; place-items: center; width: 22px; height: 22px;
-    border-radius: 50%; font-weight: 800; font-size: 12px; background: #f1f5f9; color: #334155;
+    display: inline-grid; place-items: center; width: 24px; height: 24px;
+    border-radius: 6px; font-weight: 800; font-size: 12px; background: var(--surface-2); color: var(--muted);
   }
-  .rank-chip.top { background: var(--brand); color: #fff; }
-  .standings-note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .rank-chip.top { background: var(--court); color: #fff; }
+  .standings-note { font-size: 12.5px; color: var(--muted); margin-top: 14px; line-height: 1.6; }
 
-  /* Bracket */
+  /* Bracket with connector layout */
   .bracket-wrap {
-    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; align-items: center;
-    padding: 18px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; align-items: center;
+    padding: 24px 20px; background: var(--surface-2);
   }
-  .bracket-col { display: flex; flex-direction: column; gap: 18px; }
-  .bracket-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: -8px; }
+  .bracket-col { display: flex; flex-direction: column; gap: 20px; position: relative; }
+  .bracket-label { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: -10px; }
   .b-card {
-    border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
-    padding: 12px 14px; cursor: pointer; box-shadow: var(--shadow);
-    transition: border-color .15s, transform .1s;
+    border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface);
+    padding: 12px 14px; cursor: pointer; box-shadow: var(--shadow-sm);
+    transition: border-color .15s;
   }
-  .b-card:hover { border-color: var(--brand); transform: translateY(-1px); }
-  .b-card.final { border-color: #f59e0b; background: #fffbeb; }
-  .b-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+  .b-card:hover { border-color: var(--court); }
+  .b-card.final { border: 2px solid var(--gold-line); background: #fffdf5; }
+  .b-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
   .b-team {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 6px 8px; border-radius: 7px; font-size: 13px; font-weight: 700;
+    padding: 7px 10px; border-radius: 7px; font-size: 13px; font-weight: 700; background: var(--surface-2);
   }
-  .b-team + .b-team { margin-top: 4px; }
-  .b-team.win { background: var(--green-soft); color: var(--green); }
-  .b-score { font-family: ui-monospace, monospace; font-size: 14px; }
+  .b-team + .b-team { margin-top: 5px; }
+  .b-team.win { background: var(--win-soft); color: var(--win); }
+  .b-score { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .champion-box {
-    text-align: center; padding: 22px 16px; border-radius: 14px;
-    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-    border: 1px solid #f59e0b; color: #78350f;
+    text-align: center; padding: 26px 18px; border-radius: 12px;
+    background: linear-gradient(150deg, #fff8e1 0%, #fde68a 100%);
+    border: 2px solid var(--gold-line); color: #78350f;
+    box-shadow: var(--shadow-md);
   }
-  .champion-box .trophy { font-size: 38px; line-height: 1; }
-  .champion-box h3 { margin: 8px 0 4px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
-  .champion-box .champ-name { font-size: 18px; font-weight: 900; }
+  .champion-box svg { width: 40px; height: 40px; color: #b45309; }
+  .champion-box h3 { margin: 10px 0 4px; font-size: 13px; font-weight: 800; color: #92400e; }
+  .champion-box .champ-name { font-size: 19px; font-weight: 800; color: #451a03; }
 
-  /* Teams grid */
-  .teams-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  /* Teams Grid */
+  .teams-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
   .team-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 13px 14px; box-shadow: var(--shadow); cursor: pointer; transition: border-color .15s;
+    padding: 14px 16px; box-shadow: var(--shadow-sm); cursor: pointer; transition: border-color .15s;
   }
-  .team-card:hover { border-color: var(--brand); }
-  .athlete-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .team-card:hover { border-color: var(--court); }
+  .athlete-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
   .athlete-chip {
     display: inline-flex; align-items: center; gap: 6px;
     background: var(--surface-2); border: 1px solid var(--border);
-    padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    padding: 4px 10px 4px 5px; border-radius: 999px; font-size: 12px; font-weight: 600;
   }
   .avatar {
-    width: 20px; height: 20px; border-radius: 50%; background: var(--brand-soft);
-    color: var(--brand-dark); display: grid; place-items: center; font-size: 10px; font-weight: 800;
+    width: 22px; height: 22px; border-radius: 50%; background: var(--court-soft);
+    color: var(--court); display: grid; place-items: center; font-size: 11px; font-weight: 800;
   }
 
-  /* Modal */
+  /* Modals */
   dialog {
-    border: none; border-radius: 16px; padding: 0; width: min(680px, calc(100vw - 24px));
+    border: none; border-radius: 14px; padding: 0; width: min(680px, calc(100vw - 24px));
     box-shadow: var(--shadow-lg); color: var(--text);
   }
-  dialog::backdrop { background: rgba(15, 23, 42, .52); backdrop-filter: blur(2px); }
+  dialog::backdrop { background: rgba(17, 28, 24, .56); backdrop-filter: blur(3px); }
   .modal-head {
     padding: 16px 20px; border-bottom: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     background: var(--surface-2);
   }
-  .modal-body { padding: 18px 20px; max-height: 76vh; overflow-y: auto; }
+  .modal-body { padding: 18px 20px; max-height: 78vh; overflow-y: auto; }
   .modal-close { border: none; background: transparent; font-size: 22px; padding: 2px 8px; color: var(--muted); }
+  .modal-close:hover { background: var(--border); color: var(--text); }
   .vs-grid {
-    display: grid; grid-template-columns: 1fr 110px 1fr; gap: 12px; align-items: stretch;
+    display: grid; grid-template-columns: 1fr 116px 1fr; gap: 12px; align-items: stretch;
     margin-bottom: 16px;
   }
   .vs-team {
-    border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--surface);
   }
-  .vs-team.win { border-color: #86efac; background: #f0fdf4; }
-  .vs-team-code { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .vs-team.win { border-color: #93d6b7; background: var(--win-soft); }
+  .vs-team-code { font-size: 12px; font-weight: 700; color: var(--muted); }
   .vs-team-title { font-size: 16px; font-weight: 800; margin: 4px 0 2px; }
-  .vs-team-class { font-size: 12px; color: var(--brand-dark); font-weight: 700; }
+  .vs-team-class { font-size: 12px; color: var(--court); font-weight: 700; }
   .vs-center {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px;
+    background: var(--scorebug); color: #fff; border-radius: 10px; padding: 10px 8px;
     font-variant-numeric: tabular-nums;
   }
-  .vs-score { font-size: 24px; font-weight: 900; color: var(--text); }
-  .vs-score.done { color: var(--green); }
+  .vs-score { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: .04em; }
+  .vs-score.done { color: #86efac; }
+  .vs-center .team-meta { color: rgba(255,255,255,.72); }
   .score-editor {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
   }
-  .score-editor h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .score-editor h4 { margin: 0 0 12px; font-size: 13px; font-weight: 800; color: var(--text); }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-  .form-field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+  .form-field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
   .form-field input {
     width: 100%; font: inherit; font-size: 14px; padding: 8px 10px;
-    border: 1px solid #cbd5e1; border-radius: 8px; background: #fff;
+    border: 1px solid var(--border-strong); border-radius: 8px; background: #fff;
   }
   .modal-foot {
     display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
-    margin-top: 12px;
+    margin-top: 14px;
   }
 
-  /* Toast & Drop overlay */
+  /* Admin / Viewer Visibility & Header Controls */
   .admin-only { display: none; }
   body.is-admin .admin-only { display: revert; }
   body.is-admin .viewer-only { display: none !important; }
   .sync-bar.admin-only { display: none; }
   body.is-admin .sync-bar.admin-only { display: flex; }
   .mode-link {
-    display: inline-flex; align-items: center; gap: 5px;
+    display: inline-flex; align-items: center; gap: 6px;
     color: #fff; text-decoration: none; font-size: 12px; font-weight: 700;
-    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
-    padding: 6px 11px; border-radius: 999px; cursor: pointer;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.26);
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
     transition: background .15s;
   }
-  .mode-link:hover { background: rgba(255,255,255,.26); }
-  .btn-publish { background: #0369a1; border-color: #0369a1; color: #fff; }
-  .btn-publish:hover { background: #075985; border-color: #075985; }
+  .mode-link:hover { background: rgba(255,255,255,.24); border-color: rgba(255,255,255,.4); }
   .gh-token-bar {
     display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%;
-    padding-top: 8px; margin-top: 4px; border-top: 1px dashed var(--border);
+    padding-top: 10px; margin-top: 4px; border-top: 1px dashed var(--border-strong);
     font-size: 12px; color: var(--muted);
   }
   .gh-token-bar input {
-    font: inherit; font-size: 12px; padding: 6px 9px; border: 1px solid var(--border);
+    font: inherit; font-size: 12px; padding: 6px 10px; border: 1px solid var(--border-strong);
     border-radius: 7px; flex: 1 1 220px; max-width: 340px;
   }
+
+  /* Footer */
+  footer {
+    max-width: 1240px; margin: 12px auto 0; padding: 18px 18px 36px;
+    border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    font-size: 12.5px; color: var(--muted);
+  }
+
   .toast {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    background: var(--scorebug); color: #fff; padding: 10px 18px; border-radius: 999px;
     font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg);
     opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 999;
   }
   .toast.show { opacity: 1; }
   .drop-overlay {
-    position: fixed; inset: 0; background: rgba(15,118,110,.88); color: #fff;
-    display: none; place-items: center; font-size: 24px; font-weight: 800; z-index: 1000;
-    border: 6px dashed rgba(255,255,255,.7);
+    position: fixed; inset: 0; background: rgba(8, 76, 56, .9); color: #fff;
+    display: none; place-items: center; font-size: 22px; font-weight: 800; z-index: 1000;
+    border: 6px dashed rgba(255,255,255,.65);
   }
   .drop-overlay.show { display: grid; }
-  .empty { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 14px; }
+  .empty { text-align: center; padding: 40px 16px; color: var(--muted); font-size: 14px; }
   .hidden { display: none !important; }
   .mini-list { display: grid; gap: 6px; margin-top: 8px; }
   .mini-match {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; font-size: 13px;
+    padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
     cursor: pointer; background: var(--surface);
   }
-  .mini-match:hover { background: #f0fdfa; }
+  .mini-match:hover { background: #f2f9f5; border-color: var(--court); }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi:nth-child(3)::before { display: none; }
+    .kpi:nth-child(3), .kpi:nth-child(4) { border-top: 1px solid var(--border); }
     .standings-grid { grid-template-columns: 1fr; }
     .bracket-wrap { grid-template-columns: 1fr; }
     .match-row {
@@ -411,6 +502,7 @@
         "t1 score"
         "t2 score";
       gap: 6px 12px;
+      padding: 12px 14px;
     }
     .match-row .m-court { grid-area: meta; }
     .match-row .m-cat, .match-row .m-code, .match-row .res-slot { display: none; }
@@ -418,11 +510,14 @@
     .set-inputs { grid-template-columns: 1fr; }
     .match-row .team-cell.left { grid-area: t1; text-align: left; }
     .match-row .team-cell.right { grid-area: t2; text-align: left; }
-    .match-row .score-box { grid-area: score; min-width: 78px; }
+    .match-row .score-box { grid-area: score; min-width: 82px; }
     .match-row .row-action { grid-area: action; }
     .vs-grid { grid-template-columns: 1fr; }
   }
   .m-mobile-meta { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -430,89 +525,114 @@
 <header>
   <div class="header-inner">
     <div class="brand-title">
-      <div class="logo-badge">🏸</div>
+      <div class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20c2 0 3.5-1.4 3.5-3.2 0-1.1-.6-2-1.5-2.6h-4c-.9.6-1.5 1.5-1.5 2.6C8.5 18.6 10 20 12 20Z"/>
+          <path d="M9.5 14.2 5.5 5.2l4.2 2.4L12 3.5l2.3 4.1 4.2-2.4-4 9"/>
+          <path d="M9.5 11.2h5"/>
+        </svg>
+      </div>
       <div>
         <h1 id="t-title">GIẢI CẦU LÔNG SINH VIÊN KHOA QLTN NĂM 2026</h1>
         <div class="meta-line">
-          <span id="t-time">📅 Ngày 26/12/2026 và 27/12/2026</span>
-          <span id="t-venue">📍 Nhà thi đấu Trường ĐH Nông Lâm Thái Nguyên</span>
+          <span class="meta-item" id="t-time">Ngày 26/12/2026 và 27/12/2026</span>
+          <span class="meta-item" id="t-venue">Nhà thi đấu Trường ĐH Nông Lâm Thái Nguyên</span>
         </div>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <div class="header-actions">
       <div class="sync-pill" id="sync-status">
         <span class="dot idle" id="sync-dot"></span>
         <span id="sync-text">Dữ liệu mặc định</span>
       </div>
-      <button class="mode-link viewer-only" id="btn-viewer-refresh" title="Tải tỉ số mới nhất">🔄 Làm mới</button>
-      <a class="mode-link viewer-only" href="?admin=1" title="Dành cho Ban Tổ Chức">🔒 BTC</a>
-      <a class="mode-link admin-only" href="./" title="Xem như người tham gia">👁️ Chế độ xem</a>
-      <button class="mode-link admin-only" id="btn-logout" title="Khóa quyền BTC">🚪 Đăng xuất</button>
+      <button class="mode-link viewer-only" id="btn-viewer-refresh" title="Tải tỉ số mới nhất">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        Làm mới
+      </button>
+      <a class="mode-link viewer-only" href="?admin=1" title="Dành cho Ban Tổ Chức">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Ban tổ chức
+      </a>
+      <a class="mode-link admin-only" href="./" title="Xem như người tham gia">Chế độ xem</a>
+      <button class="mode-link admin-only" id="btn-logout" title="Khóa quyền BTC">Đăng xuất</button>
     </div>
   </div>
 </header>
 
 <div class="container">
+  <!-- Unified Scoreboard Summary Strip -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Tổng số trận đấu</div>
+      <div class="kpi-val" id="kpi-total">0</div>
+      <div class="kpi-sub">Vòng bảng và Knockout</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Đã hoàn thành</div>
+      <div class="kpi-val" style="color:var(--win)" id="kpi-done">0</div>
+      <div class="kpi-sub" id="kpi-pct">0% tiến độ giải</div>
+      <div class="progress-track"><div class="progress-fill" id="kpi-bar"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Chưa thi đấu</div>
+      <div class="kpi-val" style="color:var(--gold)" id="kpi-pending">0</div>
+      <div class="kpi-sub" id="kpi-pending-sub">Bấm vào trận để xem VĐV</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Số cặp tham gia</div>
+      <div class="kpi-val" style="color:var(--court)" id="kpi-teams">0</div>
+      <div class="kpi-sub">Đôi nam, Đôi nữ, Đôi nam nữ</div>
+    </div>
+  </div>
+
   <!-- Excel Sync Toolbar (Admin only) -->
   <div class="sync-bar admin-only">
     <div class="btn-group">
-      <button class="btn-primary" id="btn-open">📂 Nạp file Excel / CSV</button>
+      <button class="btn-primary" id="btn-open">Nạp file Excel / CSV</button>
       <input type="file" id="file-input" accept=".xlsx,.xls,.csv" class="hidden">
-      <button id="btn-reload" disabled title="Đọc lại file Excel vừa lưu">🔄 Tải lại</button>
+      <button id="btn-reload" disabled title="Đọc lại file Excel vừa lưu">Tải lại</button>
       <label class="toggle-label" title="Tự động kiểm tra và cập nhật khi bạn lưu file Excel/CSV (hỗ trợ Chrome/Edge)">
         <input type="checkbox" id="chk-auto"> Tự động cập nhật (5s)
       </label>
     </div>
     <div class="btn-group">
-      <button class="btn-publish" id="btn-publish" title="Ghi thẳng tỉ số lên GitHub để mọi người xem thấy ngay">☁️ Xuất bản lên Web</button>
-      <button class="btn-soft" id="btn-export">⬇️ Xuất Excel tỉ số</button>
-      <button id="btn-template">📋 Tải file mẫu</button>
-      <button id="btn-reset" class="btn-danger" title="Xóa tỉ số đã sửa tay trên trình duyệt">↺ Đặt lại</button>
+      <button class="btn-publish" id="btn-publish" title="Ghi thẳng tỉ số lên GitHub để mọi người xem thấy ngay">Xuất bản lên Web</button>
+      <button class="btn-soft" id="btn-export">Xuất Excel tỉ số</button>
+      <button id="btn-template">Tải file mẫu</button>
+      <button id="btn-reset" class="btn-danger" title="Xóa tỉ số đã sửa tay trên trình duyệt">Đặt lại</button>
     </div>
     <div class="gh-token-bar">
-      <span>🔐 <strong>Token BTC (GitHub):</strong></span>
+      <span><strong>Token BTC (GitHub):</strong></span>
       <input type="password" id="gh-token-input" placeholder="Dán Fine-grained Token (chỉ lưu trên máy này)">
       <button id="btn-save-token" style="padding:5px 10px;font-size:12px">Lưu token</button>
       <span id="gh-token-status"></span>
     </div>
   </div>
 
-  <!-- KPI Summary -->
-  <div class="kpi-grid">
-    <div class="kpi">
-      <div class="kpi-label">Tổng số trận</div>
-      <div class="kpi-val" id="kpi-total">0</div>
-      <div class="kpi-sub">Vòng bảng + Knockout</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Đã có tỉ số</div>
-      <div class="kpi-val" style="color:var(--green)" id="kpi-done">0</div>
-      <div class="kpi-sub" id="kpi-pct">0% hoàn thành</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Chưa đấu</div>
-      <div class="kpi-val" style="color:var(--amber)" id="kpi-pending">0</div>
-      <div class="kpi-sub" id="kpi-pending-sub">Bấm vào trận để xem VĐV</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Tổng số đội</div>
-      <div class="kpi-val" style="color:var(--brand)" id="kpi-teams">0</div>
-      <div class="kpi-sub">3 nội dung thi đấu</div>
-    </div>
-  </div>
-
   <!-- Tabs -->
   <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="schedule">📅 Lịch đấu &amp; Tỉ số</button>
-    <button class="tab-btn" data-tab="standings">📊 Bảng đấu &amp; BXH</button>
-    <button class="tab-btn" data-tab="bracket">🏆 Sơ đồ Knockout</button>
-    <button class="tab-btn" data-tab="teams">👥 Danh sách VĐV</button>
+    <button class="tab-btn active" data-tab="schedule">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Lịch đấu &amp; Tỉ số
+    </button>
+    <button class="tab-btn" data-tab="standings">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+      Bảng đấu &amp; Xếp hạng
+    </button>
+    <button class="tab-btn" data-tab="bracket">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      Sơ đồ Knockout
+    </button>
+    <button class="tab-btn" data-tab="teams">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Danh sách VĐV
+    </button>
   </nav>
 
   <!-- TAB 1: SCHEDULE -->
   <section id="tab-schedule">
     <div class="filters">
-      <input type="search" id="f-search" placeholder="🔍 Tìm VĐV, lớp (VD: DD58, Lộc, A1-A5)...">
+      <input type="search" id="f-search" placeholder="Tìm VĐV, lớp hoặc mã trận (VD: DD58, Lộc, A1-A5)...">
       <select id="f-session"><option value="">Tất cả buổi</option></select>
       <select id="f-cat">
         <option value="">Tất cả nội dung</option>
@@ -540,8 +660,8 @@
   <section id="tab-standings" class="hidden">
     <div class="standings-grid" id="standings-container"></div>
     <p class="standings-note">
-      * Cách xếp hạng: <strong>Số trận thắng</strong> → <strong>Hiệu số tỉ số</strong> (điểm thắng − điểm thua) → <strong>Tổng điểm ghi được</strong>.
-      Hai đội đứng đầu mỗi bảng <strong>Đôi nam (A, B)</strong> giành quyền vào Bán kết (BK1: Nhất A – Nhì B, BK2: Nhất B – Nhì A).
+      Tiêu chí xếp hạng: <strong>Số trận thắng</strong>, sau đó <strong>Hiệu số tỉ số</strong> (điểm thắng trừ điểm thua), tiếp theo là <strong>Tổng điểm ghi được</strong>.
+      Hai đội đứng đầu mỗi bảng <strong>Đôi nam (A, B)</strong> giành quyền vào Bán kết (BK1: Nhất A gặp Nhì B; BK2: Nhất B gặp Nhì A).
     </p>
   </section>
 
@@ -549,7 +669,7 @@
   <section id="tab-bracket" class="hidden">
     <div class="card">
       <div class="card-head">
-        <div class="card-title">🏆 Sơ đồ vòng Knockout — Đôi nam</div>
+        <div class="card-title">Sơ đồ vòng Knockout — Đôi nam</div>
         <span class="session-count" id="bracket-note">Tự động cập nhật tên đội từ bảng xếp hạng</span>
       </div>
       <div class="bracket-wrap" id="bracket-container"></div>
@@ -559,7 +679,7 @@
   <!-- TAB 4: TEAMS -->
   <section id="tab-teams" class="hidden">
     <div class="filters">
-      <input type="search" id="t-search" placeholder="🔍 Tìm tên VĐV hoặc lớp...">
+      <input type="search" id="t-search" placeholder="Tìm tên VĐV hoặc lớp...">
       <select id="t-cat">
         <option value="">Tất cả nội dung</option>
         <option value="Đôi nam">Đôi nam</option>
@@ -570,6 +690,11 @@
     <div class="teams-grid" id="teams-container"></div>
   </section>
 </div>
+
+<footer>
+  <span><strong>Giải Cầu Lông Sinh Viên Khoa QLTN 2026</strong> — Ban Tổ Chức</span>
+  <span>Nhà thi đấu Trường Đại học Nông Lâm Thái Nguyên</span>
+</footer>
 
 <!-- Match Detail Modal -->
 <dialog id="match-modal">
@@ -944,12 +1069,13 @@ function resolveKnockoutNames(m, standings) {
 /* RENDER */
 function renderAll() {
   $('t-title').textContent = state.meta.title;
-  $('t-time').textContent = '📅 ' + state.meta.time;
-  $('t-venue').textContent = '📍 ' + state.meta.venue;
+  $('t-time').textContent = state.meta.time;
+  $('t-venue').textContent = state.meta.venue;
 
   const standings = computeStandings();
   const total = state.matches.length;
   const done = state.matches.filter(isPlayed).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
   const teamSet = new Set();
   state.matches.filter(m => !m.isKO).forEach(m => {
     teamSet.add(`${m.cat}|${m.code1}`);
@@ -958,7 +1084,8 @@ function renderAll() {
 
   $('kpi-total').textContent = total;
   $('kpi-done').textContent = done;
-  $('kpi-pct').textContent = total ? `${Math.round(done / total * 100)}% hoàn thành` : '0%';
+  $('kpi-pct').textContent = `${pct}% tiến độ giải`;
+  if ($('kpi-bar')) $('kpi-bar').style.width = `${pct}%`;
   $('kpi-pending').textContent = total - done;
   $('kpi-pending-sub').textContent = IS_ADMIN ? 'Bấm vào trận để nhập/sửa tỉ số' : 'Bấm vào trận để xem VĐV';
   $('kpi-teams').textContent = teamSet.size;
@@ -1017,7 +1144,7 @@ function renderSchedule(standings) {
     const niceSes = cleanSpace(ses.replace(/\(\.\.\.h\.\.\.\)/g, ''));
     html += `<div class="session-block">
       <div class="session-head">
-        <div class="session-title">🕒 ${esc(niceSes)}</div>
+        <div class="session-title">${esc(niceSes)}</div>
         <div class="session-count">${list.filter(isPlayed).length}/${list.length} trận đã có tỉ số</div>
       </div>
       <div class="match-list">`;
@@ -1026,12 +1153,13 @@ function renderSchedule(standings) {
       const done = sc.s1 !== null && sc.s2 !== null;
       const win = getWinnerSide(m);
       const [t1, t2] = resolveKnockoutNames(m, standings);
+      const accent = m.cat === 'Đôi nữ' ? 'accent-nu' : m.cat === 'Đôi nam nữ' ? 'accent-namnu' : 'accent-nam';
       const pillHtml = (side) => {
         if (!done) return `<span class="res-pill idle">—</span>`;
         if (win === 0) return `<span class="res-pill draw">Hòa</span>`;
         return win === side ? `<span class="res-pill win">Thắng</span>` : `<span class="res-pill lose">Thua</span>`;
       };
-      html += `<div class="match-row ${done ? 'played' : ''} ${m.isKO ? 'ko' : ''}" data-mid="${m.id}">
+      html += `<div class="match-row ${accent} ${done ? 'played' : ''} ${m.isKO ? 'ko' : ''}" data-mid="${m.id}">
         <div class="m-court">
           <span class="court-badge">Sân ${esc(m.court || '?')}</span>
           <div class="m-mobile-meta" style="margin-top:4px">
@@ -1048,18 +1176,18 @@ function renderSchedule(standings) {
         </div>
         <div class="score-box ${done ? 'done' : ''}">
           <div class="score-main">${done ? `${sc.s1} - ${sc.s2}` : 'vs'}</div>
-          <div class="score-sub">${sc.detail ? esc(sc.detail) : (done ? (sc.manual ? 'Đã sửa tay' : 'Hoàn thành') : 'Chưa đấu')}</div>
+          <div class="score-sub">${sc.detail ? esc(sc.detail) : (done ? (sc.manual ? 'Sửa tay' : 'Hoàn thành') : 'Chưa đấu')}</div>
         </div>
         <div class="team-cell right ${win === 2 ? 'winner' : ''}">
           <div class="team-name">${esc(t2.name)}</div>
           <div class="team-meta">${t2.cls ? esc(t2.cls) : (m.isKO && t2.provisional ? 'Tạm thời' : (m.code2 ? 'Đội ' + esc(m.code2) : ''))}</div>
         </div>
         <div class="res-slot">${pillHtml(2)}</div>
-        <div class="row-action">Chi tiết →</div>
+        <div class="row-action">Xem</div>
       </div>`;
     }
     if (state.hasAward && ses === lastSession && !fCat && !fCourt && !fStatus && !q) {
-      html += `<div class="award-row">🏅 Trao thưởng — BAN TỔ CHỨC</div>`;
+      html += `<div class="award-row">Trao thưởng — Ban Tổ Chức</div>`;
     }
     html += `</div></div>`;
   }
@@ -1142,7 +1270,7 @@ function renderBracket(standings) {
       ${card(ck, 'CK: Đôi nam', 'final')}
     </div>
     <div class="champion-box">
-      <div class="trophy">🏆</div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
       <h3>Vô địch Đôi nam</h3>
       <div class="champ-name">${esc(champName)}</div>
     </div>`;
