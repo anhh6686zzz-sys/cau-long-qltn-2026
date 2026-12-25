@@ -1950,22 +1950,26 @@ async function publishToGitHub() {
   try {
     const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_CSV_PATH}`;
     const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
-    const getRes = await fetch(`${apiUrl}?ref=main`, { headers });
-    if (!getRes.ok) {
-      throw new Error(getRes.status === 401 || getRes.status === 403 ? 'Token không hợp lệ hoặc thiếu quyền Contents (Write).' : `Lỗi đọc file (${getRes.status})`);
-    }
-    const { sha } = await getRes.json();
-    const csvText = rowsToCsv(buildExportRows());
-    const putRes = await fetch(apiUrl, {
-      method: 'PUT',
-      headers: { ...headers, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: `BTC cập nhật tỉ số (${new Date().toLocaleString('vi-VN')})`,
-        content: utf8ToBase64(csvText),
-        sha,
-        branch: 'main'
-      })
-    });
+    const csvB64 = utf8ToBase64(rowsToCsv(buildExportRows()));
+    const attemptPut = async () => {
+      const getRes = await fetch(`${apiUrl}?ref=main&_=${Date.now()}`, { headers, cache: 'no-store' });
+      if (!getRes.ok) {
+        throw new Error(getRes.status === 401 || getRes.status === 403 ? 'Token không hợp lệ hoặc thiếu quyền Contents (Write).' : `Lỗi đọc file (${getRes.status})`);
+      }
+      const { sha } = await getRes.json();
+      return fetch(apiUrl, {
+        method: 'PUT',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: `BTC cập nhật tỉ số (${new Date().toLocaleString('vi-VN')})`,
+          content: csvB64,
+          sha,
+          branch: 'main'
+        })
+      });
+    };
+    let putRes = await attemptPut();
+    if (putRes.status === 409) putRes = await attemptPut();
     if (!putRes.ok) throw new Error(`Không thể lưu lên GitHub (${putRes.status})`);
     state.overrides = {};
     saveOverrides();
