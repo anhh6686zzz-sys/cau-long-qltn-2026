@@ -414,6 +414,7 @@
       <button class="mode-link viewer-only" id="btn-viewer-refresh" title="Tải tỉ số mới nhất">🔄 Làm mới</button>
       <a class="mode-link viewer-only" href="?admin=1" title="Dành cho Ban Tổ Chức">🔒 BTC</a>
       <a class="mode-link admin-only" href="./" title="Xem như người tham gia">👁️ Chế độ xem</a>
+      <button class="mode-link admin-only" id="btn-logout" title="Khóa quyền BTC">🚪 Đăng xuất</button>
     </div>
   </div>
 </header>
@@ -555,6 +556,24 @@
   <div class="modal-body" id="tm-body"></div>
 </dialog>
 
+<!-- BTC Password Modal -->
+<dialog id="login-modal">
+  <div class="modal-head">
+    <div style="font-weight:800;font-size:16px">🔐 Đăng nhập Ban Tổ Chức</div>
+  </div>
+  <form class="modal-body" id="login-form">
+    <div class="form-field">
+      <label for="btc-pass">Nhập mật khẩu BTC để mở quyền chỉnh sửa:</label>
+      <input type="password" id="btc-pass" placeholder="Mật khẩu BTC..." autocomplete="current-password" required autofocus>
+    </div>
+    <div id="login-err" style="color:var(--danger);font-size:13px;font-weight:600;margin-top:8px;min-height:18px"></div>
+    <div class="modal-foot">
+      <a class="btn" href="./" style="text-decoration:none">← Quay lại xem</a>
+      <button type="submit" class="btn-primary">Mở khóa BTC</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="drop-overlay" id="drop-overlay">📥 Thả file Excel (.xlsx) hoặc CSV vào đây để cập nhật</div>
 <div class="toast" id="toast"></div>
 
@@ -613,9 +632,12 @@ Sáng (...h...)                     27/12/2026, - Đôi nam,B1-B2,"Hưng, Thành
 
 const STORAGE_KEY = 'qltn_badminton_2026_overrides_v1';
 const GH_TOKEN_KEY = 'qltn_badminton_2026_gh_token';
+const BTC_SESSION_KEY = 'qltn_badminton_2026_btc_ok';
+const BTC_PASS_HASH = 'e4db786019d4a26efb94adda6bbadd16f8479c6196688658b8bf072e1b322d51';
 const GH_REPO = 'anhh6686zzz-sys/cau-long-qltn-2026';
 const GH_CSV_PATH = 'lich-thi-dau-qltn-2026.csv';
-const IS_ADMIN = new URLSearchParams(location.search).get('admin') === '1';
+const IS_ADMIN_PARAM = new URLSearchParams(location.search).get('admin') === '1';
+let IS_ADMIN = false;
 const state = {
   meta: { title: 'GIẢI CẦU LÔNG SINH VIÊN KHOA QLTN NĂM 2026', time: 'Ngày 26/12/2026 và 27/12/2026', venue: 'Nhà thi đấu trường Đại học Nông Lâm Thái Nguyên' },
   matches: [],
@@ -1493,20 +1515,58 @@ window.addEventListener('drop', async (e) => {
 });
 
 // Init
-if (IS_ADMIN) {
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function activateAdmin() {
+  IS_ADMIN = true;
   document.body.classList.add('is-admin');
-  document.title = '[BTC] ' + document.title;
+  if (!document.title.startsWith('[BTC]')) document.title = '[BTC] ' + document.title;
   loadOverrides();
   updateTokenStatus();
+  renderAll();
 }
+
+$('btn-logout').onclick = () => {
+  sessionStorage.removeItem(BTC_SESSION_KEY);
+  location.href = './';
+};
+
+$('login-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const pw = $('btc-pass').value;
+  if ((await sha256Hex(pw)) === BTC_PASS_HASH) {
+    sessionStorage.setItem(BTC_SESSION_KEY, '1');
+    $('login-err').textContent = '';
+    $('login-modal').close();
+    activateAdmin();
+    toast('Đã mở khóa quyền Ban Tổ Chức!');
+  } else {
+    $('login-err').textContent = '❌ Sai mật khẩu BTC. Vui lòng thử lại.';
+    $('btc-pass').select();
+  }
+};
+$('login-modal').addEventListener('cancel', (e) => { e.preventDefault(); location.href = './'; });
+
 const initParsed = parseRowsToTournament(parseCSV(DEFAULT_CSV));
 state.meta = initParsed.meta;
 state.matches = initParsed.matches;
 state.hasAward = initParsed.hasAward;
-renderAll();
+if (IS_ADMIN_PARAM) {
+  if (sessionStorage.getItem(BTC_SESSION_KEY) === '1') {
+    activateAdmin();
+  } else {
+    renderAll();
+    $('login-modal').showModal();
+  }
+} else {
+  renderAll();
+}
 loadHostedCSV(true);
 // Người xem tự động tải tỉ số mới nhất mỗi 30 giây
-if (!IS_ADMIN && location.protocol.startsWith('http')) {
+if (!IS_ADMIN_PARAM && location.protocol.startsWith('http')) {
   setInterval(() => { if (!document.hidden) loadHostedCSV(true); }, 30000);
 }
 </script>
