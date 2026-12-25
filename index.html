@@ -321,6 +321,30 @@
   }
 
   /* Toast & Drop overlay */
+  .admin-only { display: none; }
+  body.is-admin .admin-only { display: revert; }
+  body.is-admin .viewer-only { display: none !important; }
+  .sync-bar.admin-only { display: none; }
+  body.is-admin .sync-bar.admin-only { display: flex; }
+  .mode-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    color: #fff; text-decoration: none; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
+    padding: 6px 11px; border-radius: 999px; cursor: pointer;
+    transition: background .15s;
+  }
+  .mode-link:hover { background: rgba(255,255,255,.26); }
+  .btn-publish { background: #0369a1; border-color: #0369a1; color: #fff; }
+  .btn-publish:hover { background: #075985; border-color: #075985; }
+  .gh-token-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%;
+    padding-top: 8px; margin-top: 4px; border-top: 1px dashed var(--border);
+    font-size: 12px; color: var(--muted);
+  }
+  .gh-token-bar input {
+    font: inherit; font-size: 12px; padding: 6px 9px; border: 1px solid var(--border);
+    border-radius: 7px; flex: 1 1 220px; max-width: 340px;
+  }
   .toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
     background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
@@ -382,16 +406,21 @@
         </div>
       </div>
     </div>
-    <div class="sync-pill" id="sync-status">
-      <span class="dot idle" id="sync-dot"></span>
-      <span id="sync-text">Dữ liệu mặc định</span>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <div class="sync-pill" id="sync-status">
+        <span class="dot idle" id="sync-dot"></span>
+        <span id="sync-text">Dữ liệu mặc định</span>
+      </div>
+      <button class="mode-link viewer-only" id="btn-viewer-refresh" title="Tải tỉ số mới nhất">🔄 Làm mới</button>
+      <a class="mode-link viewer-only" href="?admin=1" title="Dành cho Ban Tổ Chức">🔒 BTC</a>
+      <a class="mode-link admin-only" href="./" title="Xem như người tham gia">👁️ Chế độ xem</a>
     </div>
   </div>
 </header>
 
 <div class="container">
-  <!-- Excel Sync Toolbar -->
-  <div class="sync-bar">
+  <!-- Excel Sync Toolbar (Admin only) -->
+  <div class="sync-bar admin-only">
     <div class="btn-group">
       <button class="btn-primary" id="btn-open">📂 Nạp file Excel / CSV</button>
       <input type="file" id="file-input" accept=".xlsx,.xls,.csv" class="hidden">
@@ -401,9 +430,16 @@
       </label>
     </div>
     <div class="btn-group">
+      <button class="btn-publish" id="btn-publish" title="Ghi thẳng tỉ số lên GitHub để mọi người xem thấy ngay">☁️ Xuất bản lên Web</button>
       <button class="btn-soft" id="btn-export">⬇️ Xuất Excel tỉ số</button>
       <button id="btn-template">📋 Tải file mẫu</button>
       <button id="btn-reset" class="btn-danger" title="Xóa tỉ số đã sửa tay trên trình duyệt">↺ Đặt lại</button>
+    </div>
+    <div class="gh-token-bar">
+      <span>🔐 <strong>Token BTC (GitHub):</strong></span>
+      <input type="password" id="gh-token-input" placeholder="Dán Fine-grained Token (chỉ lưu trên máy này)">
+      <button id="btn-save-token" style="padding:5px 10px;font-size:12px">Lưu token</button>
+      <span id="gh-token-status"></span>
     </div>
   </div>
 
@@ -422,7 +458,7 @@
     <div class="kpi">
       <div class="kpi-label">Chưa đấu</div>
       <div class="kpi-val" style="color:var(--amber)" id="kpi-pending">0</div>
-      <div class="kpi-sub">Bấm vào trận để nhập/xem</div>
+      <div class="kpi-sub" id="kpi-pending-sub">Bấm vào trận để xem VĐV</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Tổng số đội</div>
@@ -576,6 +612,10 @@ Sáng (...h...)                     27/12/2026, - Đôi nam,B1-B2,"Hưng, Thành
 ,,BAN TỔ CHỨC ,,`;
 
 const STORAGE_KEY = 'qltn_badminton_2026_overrides_v1';
+const GH_TOKEN_KEY = 'qltn_badminton_2026_gh_token';
+const GH_REPO = 'anhh6686zzz-sys/cau-long-qltn-2026';
+const GH_CSV_PATH = 'lich-thi-dau-qltn-2026.csv';
+const IS_ADMIN = new URLSearchParams(location.search).get('admin') === '1';
 const state = {
   meta: { title: 'GIẢI CẦU LÔNG SINH VIÊN KHOA QLTN NĂM 2026', time: 'Ngày 26/12/2026 và 27/12/2026', venue: 'Nhà thi đấu trường Đại học Nông Lâm Thái Nguyên' },
   matches: [],
@@ -839,6 +879,7 @@ function renderAll() {
   $('kpi-done').textContent = done;
   $('kpi-pct').textContent = total ? `${Math.round(done / total * 100)}% hoàn thành` : '0%';
   $('kpi-pending').textContent = total - done;
+  $('kpi-pending-sub').textContent = IS_ADMIN ? 'Bấm vào trận để nhập/sửa tỉ số' : 'Bấm vào trận để xem VĐV';
   $('kpi-teams').textContent = teamSet.size;
 
   populateSessionFilter();
@@ -1081,7 +1122,7 @@ function openMatchModal(id) {
       </div>
       ${renderSide(t2, m.code2 || 'Đội 2', win === 2)}
     </div>
-    <form class="score-editor" id="score-form">
+    ${IS_ADMIN ? `<form class="score-editor" id="score-form">
       <h4>✏️ Cập nhật tỉ số nhanh ${sc.manual ? '(Đang dùng tỉ số sửa tay)' : ''}</h4>
       <div class="form-row">
         <div class="form-field">
@@ -1101,27 +1142,29 @@ function openMatchModal(id) {
         <button type="button" class="btn-danger" id="btn-clear-score">Xóa tỉ số</button>
         <button type="submit" class="btn-primary">💾 Lưu tỉ số</button>
       </div>
-    </form>`;
+    </form>` : `<div class="team-meta" style="text-align:center;padding:8px 0">Trạng thái: <strong>${done ? 'Đã hoàn thành' : 'Chưa thi đấu'}</strong> • Dữ liệu chỉ đọc dành cho VĐV &amp; người xem</div>`}`;
 
-  $('score-form').onsubmit = (e) => {
-    e.preventDefault();
-    const s1 = parseNum($('in-s1').value);
-    const s2 = parseNum($('in-s2').value);
-    const detail = cleanSpace($('in-detail').value);
-    if ((s1 === null) !== (s2 === null)) { toast('Vui lòng nhập đủ tỉ số cho cả 2 đội.'); return; }
-    state.overrides[m.key] = { s1, s2, detail };
-    saveOverrides();
-    renderAll();
-    $('match-modal').close();
-    toast(`Đã lưu tỉ số trận ${m.code}!`);
-  };
-  $('btn-clear-score').onclick = () => {
-    delete state.overrides[m.key];
-    saveOverrides();
-    renderAll();
-    $('match-modal').close();
-    toast(`Đã xóa tỉ số sửa tay của trận ${m.code}.`);
-  };
+  if (IS_ADMIN) {
+    $('score-form').onsubmit = (e) => {
+      e.preventDefault();
+      const s1 = parseNum($('in-s1').value);
+      const s2 = parseNum($('in-s2').value);
+      const detail = cleanSpace($('in-detail').value);
+      if ((s1 === null) !== (s2 === null)) { toast('Vui lòng nhập đủ tỉ số cho cả 2 đội.'); return; }
+      state.overrides[m.key] = { s1, s2, detail };
+      saveOverrides();
+      renderAll();
+      $('match-modal').close();
+      toast(`Đã lưu tỉ số trận ${m.code}! Bấm "Xuất bản lên Web" để cập nhật cho mọi người.`);
+    };
+    $('btn-clear-score').onclick = () => {
+      delete state.overrides[m.key];
+      saveOverrides();
+      renderAll();
+      $('match-modal').close();
+      toast(`Đã xóa tỉ số sửa tay của trận ${m.code}.`);
+    };
+  }
   $('match-modal').showModal();
 }
 
@@ -1274,6 +1317,13 @@ function buildExportRows() {
   return rows;
 }
 
+function rowsToCsv(rows) {
+  return '\uFEFF' + rows.map(r => r.map(v => {
+    const s = String(v ?? '');
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }).join(',')).join('\r\n');
+}
+
 function downloadRows(rows, baseName) {
   if (window.XLSX) {
     const wb = XLSX.utils.book_new();
@@ -1283,15 +1333,68 @@ function downloadRows(rows, baseName) {
     XLSX.writeFile(wb, `${baseName}.xlsx`);
     toast(`Đã tải file ${baseName}.xlsx`);
   } else {
-    const csv = '\uFEFF' + rows.map(r => r.map(v => {
-      const s = String(v ?? '');
-      return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    }).join(',')).join('\r\n');
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.href = URL.createObjectURL(new Blob([rowsToCsv(rows)], { type: 'text/csv;charset=utf-8' }));
     a.download = `${baseName}.csv`;
     a.click();
     toast(`Đã tải file ${baseName}.csv`);
+  }
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+function updateTokenStatus() {
+  const tok = localStorage.getItem(GH_TOKEN_KEY) || '';
+  $('gh-token-status').textContent = tok ? '✅ Đã lưu token' : 'Chưa lưu token';
+  $('gh-token-input').value = tok;
+}
+
+async function publishToGitHub() {
+  const token = (localStorage.getItem(GH_TOKEN_KEY) || $('gh-token-input').value).trim();
+  if (!token) {
+    toast('Vui lòng dán Token BTC (GitHub) trước khi xuất bản!');
+    $('gh-token-input').focus();
+    return;
+  }
+  const btn = $('btn-publish');
+  btn.disabled = true;
+  btn.textContent = '⏳ Đang xuất bản...';
+  try {
+    const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_CSV_PATH}`;
+    const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
+    const getRes = await fetch(`${apiUrl}?ref=main`, { headers });
+    if (!getRes.ok) {
+      throw new Error(getRes.status === 401 || getRes.status === 403 ? 'Token không hợp lệ hoặc thiếu quyền Contents (Write).' : `Lỗi đọc file (${getRes.status})`);
+    }
+    const { sha } = await getRes.json();
+    const csvText = rowsToCsv(buildExportRows());
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: `BTC cập nhật tỉ số (${new Date().toLocaleString('vi-VN')})`,
+        content: utf8ToBase64(csvText),
+        sha,
+        branch: 'main'
+      })
+    });
+    if (!putRes.ok) throw new Error(`Không thể lưu lên GitHub (${putRes.status})`);
+    state.overrides = {};
+    saveOverrides();
+    localStorage.setItem(GH_TOKEN_KEY, token);
+    updateTokenStatus();
+    toast('✅ Đã xuất bản! Mọi người xem sẽ thấy tỉ số mới sau ~30–60 giây.');
+    updateSyncBadge(`Đã xuất bản • ${new Date().toLocaleTimeString('vi-VN')}`, true);
+  } catch (err) {
+    toast('❌ ' + (err.message || 'Lỗi xuất bản'));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '☁️ Xuất bản lên Web';
   }
 }
 
@@ -1340,6 +1443,15 @@ $('chk-auto').onchange = (e) => {
     toast('Đã bật tự động cập nhật mỗi 5 giây!');
   }
 };
+$('btn-viewer-refresh').onclick = () => loadHostedCSV(false);
+$('btn-save-token').onclick = () => {
+  const val = $('gh-token-input').value.trim();
+  if (val) localStorage.setItem(GH_TOKEN_KEY, val);
+  else localStorage.removeItem(GH_TOKEN_KEY);
+  updateTokenStatus();
+  toast(val ? 'Đã lưu token BTC trên trình duyệt này.' : 'Đã xóa token BTC.');
+};
+$('btn-publish').onclick = publishToGitHub;
 $('btn-export').onclick = () => downloadRows(buildExportRows(), 'lich-dau-ti-so-qltn-2026');
 $('btn-template').onclick = () => {
   const parsed = parseRowsToTournament(parseCSV(DEFAULT_CSV));
@@ -1368,25 +1480,35 @@ $('btn-reset').onclick = () => {
   }
 };
 
-// Drag & Drop Excel/CSV anywhere
+// Drag & Drop Excel/CSV anywhere (Admin mode only)
 let dragCount = 0;
-window.addEventListener('dragenter', (e) => { e.preventDefault(); dragCount++; $('drop-overlay').classList.add('show'); });
-window.addEventListener('dragover', (e) => e.preventDefault());
-window.addEventListener('dragleave', () => { if (--dragCount <= 0) { dragCount = 0; $('drop-overlay').classList.remove('show'); } });
+window.addEventListener('dragenter', (e) => { if (!IS_ADMIN) return; e.preventDefault(); dragCount++; $('drop-overlay').classList.add('show'); });
+window.addEventListener('dragover', (e) => { if (!IS_ADMIN) return; e.preventDefault(); });
+window.addEventListener('dragleave', () => { if (!IS_ADMIN) return; if (--dragCount <= 0) { dragCount = 0; $('drop-overlay').classList.remove('show'); } });
 window.addEventListener('drop', async (e) => {
+  if (!IS_ADMIN) return;
   e.preventDefault(); dragCount = 0; $('drop-overlay').classList.remove('show');
   const f = e.dataTransfer.files[0];
   if (f) { state.fileHandle = null; $('btn-reload').disabled = true; await readFileObject(f, true); }
 });
 
 // Init
-loadOverrides();
+if (IS_ADMIN) {
+  document.body.classList.add('is-admin');
+  document.title = '[BTC] ' + document.title;
+  loadOverrides();
+  updateTokenStatus();
+}
 const initParsed = parseRowsToTournament(parseCSV(DEFAULT_CSV));
 state.meta = initParsed.meta;
 state.matches = initParsed.matches;
 state.hasAward = initParsed.hasAward;
 renderAll();
 loadHostedCSV(true);
+// Người xem tự động tải tỉ số mới nhất mỗi 30 giây
+if (!IS_ADMIN && location.protocol.startsWith('http')) {
+  setInterval(() => { if (!document.hidden) loadHostedCSV(true); }, 30000);
+}
 </script>
 </body>
 </html>
